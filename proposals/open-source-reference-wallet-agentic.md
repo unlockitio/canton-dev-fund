@@ -361,11 +361,11 @@ Unlockit will maintain the forked reference implementation during the agreed gra
 
 ## Governance and Open Decisions
 
-The proposal champion remains **TBD**. Material scope, milestone, funding, licensing, model, privacy, or integration changes must follow the applicable Development Fund governance process. Technical decisions and interface evidence will be recorded publicly. Unlockit controls delivery in its fork. Any optional future contribution offered upstream remains separate from grant acceptance and subject to the destination repository's normal review.
+David Richards of Digital Asset is the proposal champion. Material scope, milestone, funding, licensing, model, privacy, or integration changes must follow the applicable Development Fund governance process. Technical decisions and interface evidence will be recorded publicly. Unlockit controls delivery in its fork. Any optional future contribution offered upstream remains separate from grant acceptance and subject to the destination repository's normal review.
 
 Open decisions before submission:
 
-- champion and responsible fork maintainers
+- responsible fork maintainers
 - final Unlockit fork repository location and release plan
 - model/provider policy, if an LLM is used, and supported local/deterministic fallback
 - security and privacy review scope
