@@ -1,11 +1,9 @@
 ## Development Fund Proposal
 
-**Author:** Unlockit (luis.marado@unlockit.io)
-**Status:** Draft
-**Created:** TBD
-**Champion:** TBD
-
-> This draft is provided for discussion. It does not create a funding, delivery, governance, adoption, endorsement, or Foundation commitment.
+**Author:** Unlockit (luis.marado@unlockit.io)\
+**Status:** Draft\
+**Created:** TBD\
+**Champion:** TBD\
 
 ---
 
