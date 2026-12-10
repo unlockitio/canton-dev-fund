@@ -1,0 +1,44 @@
+name: RFP Category Check
+
+# Labels proposal PRs with the RFP they answer. When no RFP is found it
+# comments once and (for files under rfps/) adds `needs-rfp-category`.
+# It never closes a PR. Logic lives in .github/scripts/rfp-category-check/
+# (start with index.js).
+#
+# Security: pull_request_target runs with write access, so this workflow only
+# checks out the base branch (for the script) and reads the proposal through
+# the API. It never checks out or runs code from the PR.
+
+on:
+  pull_request_target:
+    types: [opened, reopened, edited, synchronize]
+    paths:
+      - 'proposals/**'
+      - 'rfps/**'
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: rfp-category-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check-rfp:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the check script from the base branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+
+      - name: Check for RFP category
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { run } = require('./.github/scripts/rfp-category-check');
+            await run({ github, context, core });

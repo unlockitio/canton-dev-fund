@@ -1,28 +1,46 @@
 ## Development Fund Proposal
 
-**Author:**
-**Status:** Draft / Submitted / Under Review
-**Created:** YYYY-MM-DD
-**Label:**  Pick 1 below
-- dapp-integration
-- wallet-apps
-- attestor-pools-daos-multisig
-- defi-liquidity
-- party-portability-data-resilience
-- token-asset-standards
-- tokenomics
-- onchain-governance
-- daml-tooling
-- dar-app-management
-- canton-protocol-multi-synchronizer
-- canton-apis
-- node-deployment-operations
-- global-synchronizer-scaling
-- financial-workflows-composability
-- regulatory-compliance
+### Proposal Information
 
-**[Champion](https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md):**  List Champion *OR* need Champion
+Use the following structure when submitting a Development Fund proposal.
 
+| Field | Details |
+|---|---|
+| **Author** | |
+| **Organization** | |
+| **RFP** | |
+| **Champion** | |
+| **Total Funding Request** | |
+| **Project Duration** | |
+| **Status** | |
+| **PR** | |
+| **Created** | |
+| **Approved** | |
+| **Label** | One of the available labels listed below. |
+
+### Available Proposal Labels
+
+Each proposal should be associated with one of the following labels, 
+based on its primary scope and objectives.
+
+| Available Labels |
+|---|
+| `dapp-integration` |
+| `wallet-apps` |
+| `attestor-pools-daos-multisig` |
+| `defi-liquidity` |
+| `party-portability-data-resilience` |
+| `token-asset-standards` |
+| `tokenomics` |
+| `onchain-governance` |
+| `daml-tooling` |
+| `dar-app-management` |
+| `canton-protocol-multi-synchronizer` |
+| `canton-apis` |
+| `node-deployment-operations` |
+| `global-synchronizer-scaling` |
+| `financial-workflows-composability` |
+| `regulatory-compliance` |
 
 ---
 
@@ -55,17 +73,17 @@ If none, state: *No backward compatibility impact.*
 ## Milestones and Deliverables
 
 ### Milestone 1: _(Name)_
-- **Estimated Delivery:**
+- **Committed Date:**
 - **Focus:**
 - **Deliverables / Value Metrics:**
 
 ### Milestone 2: _(Name)_
-- **Estimated Delivery:**
+- **Committed Date:**
 - **Focus:**
 - **Deliverables / Value Metrics:**
 
 ### Milestone N: _(Name)_
-- **Estimated Delivery:**
+- **Committed Date:**
 - **Focus:**
 - **Deliverables / Value Metrics:**
 
@@ -98,10 +116,10 @@ For example, a milestone of "10 dApps adopting this capability by August" shows 
 
 ### Volatility Stipulation
 If the project duration is **greater than 6 months**:
-The grant is denominated in fixed Canton Coin and will require a re-evaluation at the 6-month mark.
+The grant is denominated in fixed Canton Coin and will require a re-evaluation at the 9-month mark.
 
-If the project duration is **under 6 months**:
-Should the project timeline extend beyond 6 months due to Committee-requested scope changes, any remaining milestones must be renegotiated to account for significant USD/CC price volatility.
+If the project duration is **under 9 months**:
+Should the project timeline extend beyond 9 months due to Committee-requested scope changes, any remaining milestones must be renegotiated to account for significant USD/CC price volatility.
 
 ---
 

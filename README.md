@@ -4,11 +4,22 @@ The Canton Development Fund supports open development that strengthens the Canto
 
 This repository is used to submit **Development Fund proposals** through GitHub Pull Requests.
 
-High Level Documents: 
+## Start Here
+
+Before submitting a Development Fund proposal, please review the Foundation's current strategic roadmap and Requests for Proposals.
+
+- [2026–2028 Strategic Roadmap & 2026–2027 Requests for Proposals](./2026-2028-strategic-roadmap.md)
+- [Requests for Proposals and Submission Guidance](./rfps/README.md)
 - [Proposal Review Process](/Development%20Fund%20Proposal%20Review%20Process.md)
-- [Sig Directory](sig-directory.md) 
+- [SIG Directory](sig-directory.md)
 - [Proposal Lifecycle Board](https://github.com/orgs/canton-foundation/projects/3/views/1)
 
+Development Fund proposals follow one of two paths:
+
+- **RFP-aligned proposals** respond to a published Foundation Request for Proposals and should be submitted under the appropriate category in `/rfps/`.
+- **Individual initiatives** are community-generated proposals outside the published roadmap and should continue to be submitted under `/proposals/`.
+
+Applicants should review the roadmap before submitting and clearly identify which path applies to their proposal.
 ---
 
 ## Overview
@@ -90,13 +101,21 @@ The template requires:
 ---
 
 ### Step 2: Create Your Proposal
-
+ 
 1. Fork this repository  
 2. Create a new branch  
-3. Add your proposal as a Markdown file under:
-
+3. Add your proposal as a Markdown file in the folder that matches its path:
+ 
+   - **RFP-aligned proposals:** the matching category folder under `/rfps/`. See the [RFP index](./rfps/README.md#rfp-index) to find the folder for your RFP.
+ 
 ```
-proposals/<project-name>.md
+rfps/<category>/YYYY-MM-RFP-<number>-<organization>-<project-name>.md
+```
+ 
+   - **Individual initiatives:**
+ 
+```
+proposals/YYYY-MM-<organization>-<project-name>.md
 ```
 
 4. Complete the content using the PR template structure  
@@ -118,6 +137,7 @@ Once submitted, your proposal will enter the review process.
 ## Review Process
 
 - Please see the [Review Process](/Development%20Fund%20Proposal%20Review%20Process.md)
+- Proposals missing required information are labeled `needs-info`, with a comment listing what to add. Update the proposal in the same pull request and reply to the comment. Use the **Readiness Self-Check** in the PR template before submitting to avoid this step.
 
 ---
 
@@ -134,15 +154,23 @@ Successful proposals typically include:
 
 ---
 
-## RFPs and Priority Areas
+## Strategic Roadmap & Requests for Proposals
 
-The Tech & Ops Committee may publish Requests for Proposals (RFPs) for strategic needs.
+The Technology & Operations Committee publishes a strategic roadmap identifying areas where the Canton Foundation is actively seeking community contributions and expects to prioritize Development Fund resources.
 
-RFP announcements will be published here:
+Review the current roadmap here:
 
-```
-<ADD RFP LOCATION>
-```
+[2026–2028 Strategic Roadmap & 2026–2027 Requests for Proposals](./2026-2028-strategic-roadmap.md)
+
+RFP-aligned proposals should be submitted under the appropriate category in:
+
+`/rfps/`
+
+Individual initiatives that do not respond to a published RFP may still be submitted under:
+
+`/proposals/`
+
+A published RFP does not guarantee funding. All proposals remain subject to technical review, milestone review, available budget, and Technology & Operations governance.
 
 ---
 
