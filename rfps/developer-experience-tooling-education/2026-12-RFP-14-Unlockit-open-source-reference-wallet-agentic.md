@@ -204,7 +204,7 @@ A PR is paid on merge or under the Committee rule above. A refusal that stands m
 
 ### Milestone 5: Adoption
 
-- **Committed Date:** 12 months from Milestone 3 acceptance, the hard deadline subject to the Timing rule below.
+- **Committed Date:** 12 months from Milestone 3 acceptance, the hard deadline.
 - **Focus:** independent teams using the package.
 - **Deliverables / Value Metrics:**
   - Five independent wallets or dApps using the package on a real, non-demo path, each confirmed by the adopting team.
@@ -212,7 +212,7 @@ A PR is paid on merge or under the Committee rule above. A refusal that stands m
   - Tutorial, integration guide and final report, delivered regardless of adoption
 
 - **Who counts:** teams with no common ownership or control with Unlockit and no payment from us for the integration, verified by the Foundation. Demos and proofs of concept do not count, and an integration we write counts only once the adopting team merges it.
-- **Timing:** teams may start early, but integrations are verified and paid only after Milestone 3 acceptance, against the accepted release. Days by which Unlockit delivers Milestones 1-3 late are deducted from the 12 months, each day counted once, but the window never falls below eight weeks. Delivery is the date of the submission the Committee accepts; Committee review time is not deducted.
+- **Timing:** teams may start early, but integrations are verified and paid only after Milestone 3 acceptance, against the accepted release. The window is always the full 12 months from Milestone 3 acceptance.
 
 ---
 
@@ -256,7 +256,7 @@ Milestones 1-3 together are capped at 40% of the total. Each milestone has a fix
 
 ### Funding Locking
 
-Unlockit will retain at least 25% of the funding received for Milestones 1-3 through the full grant period. Unlockit may retain more than this minimum amount. This is a funding-retention commitment, not escrow, third-party custody, or on-ledger locking. For this commitment, the grant period runs from approval/start through Milestone 3 closure; grant closure follows Milestone 3 acceptance. Retention applies only to funding actually received, so a paused milestone carries retention only once paid; retained funds are released on Milestone 3 closure and on no other condition. Because closure requires Milestones 1-3 to be accepted and paid, that release always falls after the last delivery payment. Retention leaves the 40% cap unchanged.
+Unlockit will set aside at least 25% of each payment it receives for Milestones 1-3 and maintain that reserve until the end of the grant, including the Milestone 5 adoption window. No specific custody or locking arrangement is required. Unlockit may lock the funds or use a yield-bearing arrangement, provided the required reserve is maintained throughout that period. The 40% delivery cap remains unchanged.
 
 ### Volatility Stipulation
 
@@ -274,7 +274,7 @@ Subject to Foundation agreement, Unlockit will support: a coordinated announceme
 
 The reference wallet already gives the ecosystem an open-source wallet UI, dApp SDK integration, a Wallet Gateway and an approval and signing boundary. This package targets the step before approval: a shared, integrated explain-before-approval experience inside the reference wallet itself, where a user learns which action is available, what it needs and what it will do before they are asked to sign. Blind approval is the failure mode, and it is exactly what the roadmap's interest in human-readable verification points at.
 
-Without a shared reference pattern, each team that adds an assistant to a wallet has to re-derive the same authority and data boundaries: what context an assistant may read, what it may draft, and where human approval must stay. Getting that wrong means routing around the Wallet Gateway and signing path. A reusable, opt-in package in the reference wallet gives the ecosystem one worked example of those boundaries, useful before approval and powerless without it. The direct beneficiaries are teams building on the reference wallet and the dApps that connect to it. No source in this repository gives the number of wallets or dApps building on the reference wallet, so Milestone 5 measures adoption directly.
+Without a shared reference pattern, each team that adds an assistant to a wallet has to re-derive the same authority and data boundaries: what context an assistant may read, what it may draft, and where human approval must stay. Getting that wrong means routing around the Wallet Gateway and signing path. A reusable, opt-in package in the reference wallet gives the ecosystem one worked example of those boundaries, useful before approval and powerless without it. The direct beneficiaries are teams building on the reference wallet and the dApps that connect to it.
 
 ---
 
