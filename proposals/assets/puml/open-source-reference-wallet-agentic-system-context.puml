@@ -10,7 +10,7 @@ Person(users, "End Users", "Inspect wallet state and approve or reject actions")
 System(wallet, "Open Source Reference Wallet", "System being extended: existing Wallet UI plus the new Agentic UX UI")
 System_Ext(sdk, "dApp SDK", "Existing external SDK boundary for supported dApp wallet interaction")
 System_Ext(gateway, "Wallet Gateway", "Existing external mediation and authorization route")
-System_Ext(llmSdk, "LLM SDK", "External library boundary used by the Agentic UX UI")
+System_Ext(llmSdk, "LLM SDK", "External library boundary used by the Agentic UX UI", $tags="llmSdk")
 System_Ext(llm, "External LLM Service", "Configured model service used for explanation and guidance")
 System_Ext(canton, "Canton Services and Ledger", "Executes existing authorized Canton operations")
 System_Ext(dapps, "Supported dApps", "Request supported wallet interactions")
@@ -35,5 +35,10 @@ note right of wallet
   or execute a binding action.
 end note
 
+skinparam rectangle<<llmSdk>> {
+    BackgroundColor #2F80ED
+    FontColor #FFFFFF
+    BorderColor #1B5EAA
+}
 SHOW_LEGEND()
 @enduml
