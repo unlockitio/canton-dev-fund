@@ -3,52 +3,69 @@
 
 LAYOUT_LEFT_RIGHT()
 skinparam shadowing false
+skinparam maxMessageSize 120
+skinparam wrapWidth 130
+skinparam nodesep 80
+skinparam ranksep 20
 
-AddElementTag("proposal", $bgColor="#2F80ED", $fontColor="#FFFFFF", $borderColor="#1B5EAA")
-AddElementTag("existing", $bgColor="#D9D9D9", $fontColor="#222222", $borderColor="#8A8A8A")
+AddElementTag("proposal", $bgColor="#2F80ED", $fontColor="#FFFFFF", $borderColor="#1B5EAA", $legendText="new or changed in this proposal")
+AddElementTag("existing", $bgColor="#D9D9D9", $fontColor="#222222", $borderColor="#8A8A8A", $legendText="existing, unchanged")
 
  title Open Source Reference Wallet Agentic Extension - Container Diagram
 
 Person(user, "End User", "Uses wallet journeys and explicitly approves or rejects actions")
+System_Ext(llm, "AI Provider Model", "External model operated by the provider")
+System(aiService, "AI Service", "Hostable, reusable open-source grant deliverable. Holds provider credentials.", $tags="proposal")
+Container(clearSigning, "Shared Clear Signing Library", "Library, not a hosted service", "Reads descriptors and provides the same readable description in the Wallet UI, the Gateway approval page and the browser extension. Does not approve or sign.", $tags="proposal")
 System_Boundary(wallet, "Open Source Reference Wallet") {
-    Container(walletUi, "Wallet UI", "Existing wallet application", "Displays balances, assets, history, supported actions, and review screens.", $tags="existing")
-    Container(clearSigning, "Clear Signing", "Shared container", "Reads descriptors for supported transactions.", $tags="proposal")
     Container_Boundary(agent, "Agentic UX UI") {
-        Component(assistant, "Assistant UI", "New application UI", "Explains context, guides supported journeys, and presents non-binding drafts for user review.", $tags="proposal")
-        Component(aiSdk, "LLM SDK", "Client library", "Calls the AI Service for explanation and guidance.", $tags="proposal")
+        Component(assistant, "Agentic Wallet UI", "Optional assistant in the Wallet UI", "Explains context, guides supported journeys, and presents non-binding drafts for user review.", $tags="proposal")
+        Component(agenticExtension, "Agentic Browser Extension", "Optional feature of the Browser Extension, not a second install", "Offers the same assistant inside the extension. Prepares non-binding drafts and never approves or signs.", $tags="proposal")
     }
+    Container(extension, "Browser Extension", "Existing extension", "Has its own approval screen, where the user approves or rejects. This proposal adds readable descriptions there, with or without the assistant.", $tags="proposal")
+    Container(walletUi, "Wallet UI", "Existing wallet application", "Shows balances, assets, history and supported actions, and describes a transaction before it is sent for approval.", $tags="proposal")
 }
 System_Ext(sdk, "dApp SDK", "External SDK boundary for supported dApp wallet interaction")
-System_Ext(gateway, "Wallet Gateway", "External mediation and authorization route")
-System(aiService, "AI Service", "Hostable, reusable open-source grant deliverable. Holds provider credentials.", $tags="proposal")
-System_Ext(llm, "AI Provider Model", "External model operated by the provider")
-System_Ext(canton, "Canton Services and Ledger", "Process authorized operations and report outcomes")
 System_Ext(dapps, "Supported dApps", "Request supported wallet interactions through the dApp SDK")
+System_Ext(canton, "Canton Services and Ledger", "Process authorized operations and report outcomes")
+System_Boundary(gatewaySystem, "Wallet Gateway") {
+    Container(gateway, "Gateway Backend", "Existing service", "Authorizes and signs approved transactions through the existing route.", $tags="existing")
+    Container(gatewayApproval, "Gateway Approval Page", "Existing Gateway UI", "Where the user approves or rejects. This proposal adds readable descriptions here and translates the full Gateway UI.", $tags="proposal")
+}
 
-Rel(walletUi, clearSigning, "Uses for review data")
-Rel_Back(clearSigning, assistant, "Uses for explanation context")
-Rel(user, walletUi, "Uses, approves or rejects")
-Rel(user, assistant, "Uses and reviews drafts")
-Rel(walletUi, assistant, "Provides permitted wallet context")
-Rel(assistant, walletUi, "Hands off non-binding drafts for wallet review")
-Rel(assistant, aiSdk, "Uses for explanation and guidance")
-Rel(aiSdk, aiService, "Sends requests and receives responses")
-Rel(aiService, llm, "Calls at least one provider")
-Rel(walletUi, sdk, "Uses for relevant dApp interaction")
+Rel_Back(dapps, sdk, "Returns existing SDK response")
+Rel(walletUi, clearSigning, "Uses for readable descriptions")
 Rel(assistant, sdk, "Uses for relevant dApp interaction")
+Rel_D(assistant, clearSigning, "Uses for explanation context")
 Rel(sdk, gateway, "Routes supported wallet requests")
-Rel(gateway, canton, "Uses existing authorized route")
-Rel(canton, gateway, "Returns canonical outcome")
+Rel(walletUi, assistant, "Provides permitted wallet context")
+Rel(assistant, aiService, "Uses for explanation and guidance")
+Rel(user, walletUi, "Uses")
+Rel_U(gatewayApproval, gateway, "Passes on only approved transactions")
+Rel(assistant, walletUi, "Hands off non-binding drafts for wallet review")
+Rel(agenticExtension, aiService, "Uses for explanation and guidance")
+Rel_L(aiService, llm, "Calls at least one provider")
+Rel_U(canton, gateway, "Returns canonical outcome")
+Rel(sdk, gatewayApproval, "Opens for user approval")
+Rel(extension, clearSigning, "Uses for readable descriptions")
+Rel(extension, canton, "Signs approved transactions and submits them to the ledger")
+Rel_R(agenticExtension, extension, "Hands off non-binding drafts to the existing approval flow")
+Rel(user, assistant, "Uses and reviews drafts")
+Rel_Back(assistant, gateway, "Returns status for displayed action")
+Rel(user, gatewayApproval, "Approves or rejects")
+Rel(walletUi, sdk, "Sends transactions for approval")
+Rel(gatewayApproval, clearSigning, "Uses for readable descriptions")
 Rel(gateway, walletUi, "Returns result")
-Rel(gateway, assistant, "Returns status for displayed action")
+Rel(gateway, canton, "Uses existing authorized route")
 Rel(dapps, sdk, "Sends supported request")
-Rel(sdk, dapps, "Returns existing SDK response")
+Rel_R(user, extension, "Approves or rejects in the extension")
 
 note right of agent
   Preparation is non-binding.
-  Existing Wallet UI approval/signing remains
-  the human-controlled boundary. The LLM and
-  Agentic UX UI cannot approve, sign, or execute.
+  The user approves or rejects on the Gateway
+  approval page, or in the browser extension's
+  own approval screen. The LLM and Agentic UX UI
+  cannot approve, sign, submit or execute.
 end note
 
 SHOW_LEGEND()
