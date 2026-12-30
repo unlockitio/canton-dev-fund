@@ -1,5 +1,5 @@
 @startuml
-!include <C4/C4_Container>
+!include <C4/C4_Component>
 
 LAYOUT_LEFT_RIGHT()
 skinparam shadowing false
@@ -13,30 +13,34 @@ Person(user, "End User", "Uses wallet journeys and explicitly approves or reject
 System_Boundary(wallet, "Open Source Reference Wallet") {
     Container(walletUi, "Wallet UI", "Existing wallet application", "Displays balances, assets, history, supported actions, and review screens.", $tags="existing")
     Container(clearSigning, "Clear Signing", "Shared container", "Reads descriptors for supported transactions.", $tags="proposal")
-    Container(agent, "Agentic UX UI", "New application UI", "Explains context, guides supported journeys, prepares non-binding actions, and presents them for explicit user approval.", $tags="proposal")
+    Container_Boundary(agent, "Agentic UX UI") {
+        Component(assistant, "Assistant UI", "New application UI", "Explains context, guides supported journeys, and presents non-binding drafts for user review.", $tags="proposal")
+        Component(aiSdk, "LLM SDK", "Client library", "Calls the AI Service for explanation and guidance.", $tags="proposal")
+    }
 }
 System_Ext(sdk, "dApp SDK", "External SDK boundary for supported dApp wallet interaction")
 System_Ext(gateway, "Wallet Gateway", "External mediation and authorization route")
-System_Ext(llmSdk, "LLM SDK", "External library boundary used by Agentic UX UI", $tags="proposal")
-System_Ext(llm, "External LLM Service", "Configured model service for explanation and guidance")
+System(aiService, "AI Service", "Hostable, reusable open-source grant deliverable. Holds provider credentials.", $tags="proposal")
+System_Ext(llm, "AI Provider Model", "External model operated by the provider")
 System_Ext(canton, "Canton Services and Ledger", "Process authorized operations and report outcomes")
 System_Ext(dapps, "Supported dApps", "Request supported wallet interactions through the dApp SDK")
 
 Rel(walletUi, clearSigning, "Uses for review data")
-Rel_Back(clearSigning, agent, "Uses for explanation context")
-Rel(user, walletUi, "Uses")
-Rel(user, agent, "Uses, reviews, approves or rejects")
-Rel(walletUi, agent, "Provides permitted wallet context")
-Rel(agent, walletUi, "Guides existing screens and submits only approved actions")
-Rel(agent, llmSdk, "Uses for explanation and guidance")
-Rel(llmSdk, llm, "Sends model requests and receives responses")
+Rel_Back(clearSigning, assistant, "Uses for explanation context")
+Rel(user, walletUi, "Uses, approves or rejects")
+Rel(user, assistant, "Uses and reviews drafts")
+Rel(walletUi, assistant, "Provides permitted wallet context")
+Rel(assistant, walletUi, "Hands off non-binding drafts for wallet review")
+Rel(assistant, aiSdk, "Uses for explanation and guidance")
+Rel(aiSdk, aiService, "Sends requests and receives responses")
+Rel(aiService, llm, "Calls at least one provider")
 Rel(walletUi, sdk, "Uses for relevant dApp interaction")
-Rel(agent, sdk, "Uses for relevant dApp interaction")
+Rel(assistant, sdk, "Uses for relevant dApp interaction")
 Rel(sdk, gateway, "Routes supported wallet requests")
 Rel(gateway, canton, "Uses existing authorized route")
 Rel(canton, gateway, "Returns canonical outcome")
 Rel(gateway, walletUi, "Returns result")
-Rel(gateway, agent, "Returns status for displayed action")
+Rel(gateway, assistant, "Returns status for displayed action")
 Rel(dapps, sdk, "Sends supported request")
 Rel(sdk, dapps, "Returns existing SDK response")
 

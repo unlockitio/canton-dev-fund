@@ -50,7 +50,7 @@ Unlockit requests 3,000,000 CC, split 40% for delivery and 60% for adoption plus
 
 ### 1. Objective
 
-Deliver an open-source, Agentic UX package that lets teams choose their AI provider for the Open Source Reference Wallet, with a testable separation between explanation, preparation, approval, signing and execution, and get it into the hands of other teams. The grant also adds internationalization support to the Reference Wallet UI and the browser extension, keeping English as the default and adding support for at least one other language. In the first release a user can:
+Deliver an open-source, Agentic UX package that adds an assistant to the Open Source Reference Wallet and delivers a separate, hostable, reusable open-source AI service, with a testable separation between explanation, preparation, approval, signing and execution, and get it into the hands of other teams. The grant also adds internationalization support to the Reference Wallet UI and the browser extension, keeping English as the default and adding support for at least one other language. In the first release a user can:
 
 - see portfolio state and the actions supported in the current context, with observed facts distinguished from guidance
 - ask questions about balances, assets, history and what an action requires
@@ -85,7 +85,7 @@ Five components take a request from question to reviewable draft:
 
 **Opt-in.** Teams choose whether to include the assistant when they build the wallet, or turn it on and off in a running wallet. The standard wallet works fully without it, or if the AI model is unavailable.
 
-**AI Model/Inference.** The AI model runs outside the wallet, and teams can choose their provider. It receives only the context needed for each request, never secrets or raw browser storage.
+**AI service and inference.** The wallet assistant is the first client of a separate, hostable, reusable open-source AI service. Its embedded LLM SDK calls the service, which connects to at least one working AI provider in Milestone 1. The service holds the provider credentials; wallet users do not supply them. Requests leaving the wallet include only the context needed for the request, never wallet secrets or raw browser storage. Other applications can reuse the service; this proposal does not commit to integrating them.
 
 #### Authority boundary
 
@@ -106,11 +106,11 @@ We build on the [Open Source Reference Wallet (#90)](../../proposals/2026-03-DA-
 
 #### Architectural views
 
-PlantUML sources are under [`proposals/assets/puml/`](../../proposals/assets/puml/). The wallet connects to the AI model through the LLM SDK, a library outside the wallet. A deployment may instead use a single aggregating API; that API is optional and is not built or funded under this proposal.
+The assistant uses an embedded LLM SDK to call the separately hosted AI service delivered under this grant. The AI service calls the provider-operated model. Neither the service nor the model participates in the Wallet Gateway approval, authorization or signing route.
 
 ![System Context Diagram](../../proposals/assets/img/open-source-reference-wallet-agentic-system-context.svg) ([PlantUML source](../../proposals/assets/puml/open-source-reference-wallet-agentic-system-context.puml))
 
-The baseline **Wallet UI** keeps balances, assets, history, supported actions and the review, approval and signing screens. The new **Agentic UX UI** holds the components described above, while the AI model runs outside the wallet. The new shared **Clear Signing** container reads descriptors for supported transactions, giving the Wallet UI review data and the Agentic UX UI explanation context.
+The baseline **Wallet UI** keeps balances, assets, history, supported actions and the review, approval and signing screens. The new **Agentic UX UI** holds the components described above, including the LLM SDK. Both the AI service and the provider-operated model are outside the wallet. The new shared **Clear Signing** container reads descriptors for supported transactions, giving the Wallet UI review data and the Agentic UX UI explanation context.
 
 ![Container Diagram](../../proposals/assets/img/open-source-reference-wallet-agentic-container.svg) ([PlantUML source](../../proposals/assets/puml/open-source-reference-wallet-agentic-container.puml))
 
@@ -124,7 +124,9 @@ The [web wallet mockup](../../proposals/assets/mockups/index.html) and the [brow
 
 ## Milestones and Deliverables
 
-Milestones 1-3 deliver the package in the fork and carry 40% of the funding. Milestones 4-5 cover upstream contribution and adoption and carry 60%. Milestone 4 offers the work to `canton-network/wallet` as two separate PRs: one for internationalization and the shared Clear Signing component, and one for the assistant package, which builds on the first. Fork acceptance never depends on an upstream merge, maintainer acceptance or validator-stack uptake. The wallet keeps English as its default and adds support for at least one other language. Adopters can contribute more languages.
+Milestones 1-3 deliver the wallet package in the fork and the separate AI service and carry 40% of the funding. Milestones 4-5 cover upstream contribution and adoption and carry 60%. Milestone 4 offers the work to `canton-network/wallet` as two separate PRs: one for internationalization and the shared Clear Signing component, and one for the assistant package, which builds on the first. The Committee assesses Milestones 1–3 on what Unlockit delivers in the fork, without requiring upstream approval or adoption. Milestone 4 covers two upstream pull requests, with payment governed by the rules set out in that milestone.
+
+The wallet keeps English as its default and adds support for at least one other language. Adopters can contribute more languages.
 
 | Milestone | When, if on schedule |
 |---|---|
@@ -139,10 +141,11 @@ Weeks count from grant acceptance. Milestones 1-3 run in sequence: Milestone 1 s
 ### Milestone 1: reference wallet UI
 
 - **Committed Date:** end of week 8. Required upstream surface: the integration-ready reference wallet UI.
-- **Focus:** the opt-in assistant and multi-language support in the reference wallet UI.
+- **Focus:** the opt-in assistant, the separate AI service and multi-language support in the reference wallet UI.
 - **Deliverables / Value Metrics:**
   - Design discussion opened with the `canton-network/wallet` maintainers before implementation
   - Assistant that explains assets and actions and prepares supported actions as drafts for review
+  - Separate hostable, reusable open-source AI service, with public source and hosting and client setup instructions. Demonstrate the wallet assistant as its first client, working end to end through the service with at least one AI provider. The service holds provider credentials; wallet users do not supply them.
   - Review screen showing decoded transaction content and, where the RFP #14 hashing library is available, what the signature covers
   - Draft [Clear Signing (CIP-TBD, PR #299)](https://github.com/canton-foundation/cips/pull/299) demonstrated on applicable transactions, with labels in the user's language where available and publication of the revision used and the cases covered and not covered
   - Wallet UI with English kept as the default and at least one additional language added, the new assistant available in the same languages, and a guide for adding more
@@ -153,7 +156,7 @@ Weeks count from grant acceptance. Milestones 1-3 run in sequence: Milestone 1 s
 - **Committed Date:** end of week 16. Required upstream surface: a documented, testable browser-extension surface.
 - **Focus:** the same assistant and languages in the browser extension.
 - **Deliverables / Value Metrics:**
-  - Assistant running in the extension, with the AI model running outside it
+  - Assistant running in the extension, with the AI service and provider-operated model running outside it
   - Drafts handed to the extension's existing review, approval and signing flows
   - Demonstrate Clear Signing on applicable transactions supported by the browser extension and list the transaction types covered.
   - Extension UI with English kept as the default and the same additional languages added
@@ -167,14 +170,14 @@ Weeks count from grant acceptance. Milestones 1-3 run in sequence: Milestone 1 s
 - **Focus:** a reviewed, reproducible Apache-2.0 release.
 - **Deliverables / Value Metrics:**
   - Threat model and data-minimization policy
-  - In-depth internal security and privacy review before release.
+  - In-depth internal security and privacy review before release. If the Committee requests an independent security review, Unlockit will arrange it once the scope and cost are separately agreed based on the reviewer’s quote.
   - Fluent-speaker check of the review, approval and Clear Signing text in each additional language before release
   - End-to-end tests, including model failure and fallback to the standard wallet
   - Tagged release with setup, configuration, compatibility and maintenance documentation
 
 ### Milestone 4: Upstream contribution
 
-- **Focus:** offer the work to `canton-network/wallet` as two separate PRs. The internationalization PR comes first and stands alone. The assistant package PR builds on it: both can be reviewed in parallel, and the assistant package PR merges after the internationalization PR.
+- **Focus:** offer the work to `canton-network/wallet` as two separate PRs. The internationalization PR comes first and stands alone. The assistant package PR builds on it: both can be reviewed in parallel, and the assistant package PR merges after the internationalization PR. The goal is for merged contributions to be maintained as part of ongoing Reference Wallet maintenance, without assuming any commitment from upstream maintainers.
 - **Committed Date:** submit both PRs ready for review in weeks 21-22, within two weeks of Milestone 3 acceptance. Review and merge then follow the time limits below, independently of the adoption window.
 - **Deliverables / Value Metrics:**
   - **Internationalization PR (100,000 CC):** a separate upstream PR to `canton-network/wallet` that meets this checklist:
@@ -227,6 +230,7 @@ Milestone-specific criteria are listed above. Across milestones, the Tech & Ops 
 - **No autonomous signing.** Tests show agent output alone cannot approve, sign, submit or execute, and that every binding operation goes through the existing review, approval, Wallet Gateway and signing route.
 - **Fallback.** The standard wallet UX stays functional when the package is disabled or the AI model is unavailable, hits a usage limit, takes too long to respond or returns an invalid response.
 - **Supported journeys only.** Flows are demonstrated only for action types present in the documented baseline or explicitly identified as package-specific.
+- **M1 AI service.** Another team can host the open-source service using the public instructions. Demonstrate a wallet assistant request and response end to end through the service with at least one provider, without asking the wallet user for provider credentials or bypassing existing wallet approval and signing.
 - **Reproducibility.** Apache-2.0 source, setup instructions, test commands, compatibility record and limitations are public; tests pass, including approval, rejection, stale-state, error and unsupported-request cases.
 - **Internationalization.** The delivered surfaces use English by default and support at least one additional language, all from message catalogs; missing translations fall back to English, and a further language can be added without code changes.
 - **Documentation.** Sufficient for another team to build, run, inspect and extend the package.
@@ -260,7 +264,7 @@ Unlockit will set aside at least 25% of each payment it receives for Milestones 
 
 ### Volatility Stipulation
 
-The grant, including Milestones 4 and 5, is fixed in Canton Coin and Unlockit bears ordinary price risk, with no automatic top-ups and no changes to earned milestones. Because the project runs longer than six months, milestones still unearned at the nine-month mark are re-evaluated then, and any new terms need Committee approval and apply only going forward. The same applies if material Wallet Gateway, dApp SDK or upstream interface changes extend the timeline.
+The grant amounts are fixed in Canton Coin throughout the grant, including the 12-month adoption window. Unlockit bears the risk of price changes and will not seek a price adjustment. The amounts may change only through a written amendment agreed in response to a material change in scope requested by the Committee.
 
 ---
 
@@ -297,7 +301,7 @@ Without a shared reference pattern, each team that adds an assistant to a wallet
 
 ## Maintenance
 
-Unlockit maintains the package through the grant period, documenting ownership, issue handling, security disclosure, releases and tracking of relevant upstream changes. Post-grant duration, staffing and funding are open decisions. Maintenance does not imply operating hosted agent services or customer-specific integrations. If either Milestone 4 PR remains unmerged and maintenance stops, the Apache-2.0 code stays public with 90 days notice, and repository rights are offered to the Foundation or an agreed successor.
+Unlockit maintains the package through the grant period, documenting ownership, issue handling, security disclosure, releases and tracking of relevant upstream changes. Unlockit offers to help maintain the contributions during the adoption window and for one additional year after the grant ends. Unlockit is also open to helping maintain the wider Reference Wallet if its maintainers agree, without assuming ownership. This offer does not extend the grant or adoption window, change funding, or add an acceptance or payment condition to Milestone 5. Maintenance does not imply operating hosted agent services or customer-specific integrations. If either Milestone 4 PR remains unmerged and maintenance stops, the Apache-2.0 code stays public with 90 days notice, and repository rights are offered to the Foundation or an agreed successor.
 
 ---
 

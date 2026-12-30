@@ -4,22 +4,25 @@
 LAYOUT_LEFT_RIGHT()
 skinparam shadowing false
 
+AddElementTag("proposal", $bgColor="#2F80ED", $fontColor="#FFFFFF", $borderColor="#1B5EAA")
+AddElementTag("existing", $bgColor="#D9D9D9", $fontColor="#222222", $borderColor="#8A8A8A")
+
 title Open Source Reference Wallet Agentic Extension - System Context
 
 Person(users, "End Users", "Inspect wallet state and approve or reject actions")
-System(wallet, "Open Source Reference Wallet", "System being extended: existing Wallet UI plus the new Agentic UX UI")
+System(wallet, "Open Source Reference Wallet", "System being extended: existing Wallet UI plus the new Agentic UX UI", $tags="existing")
 System_Ext(sdk, "dApp SDK", "Existing external SDK boundary for supported dApp wallet interaction")
 System_Ext(gateway, "Wallet Gateway", "Existing external mediation and authorization route")
-System_Ext(llmSdk, "LLM SDK", "External library boundary used by the Agentic UX UI", $tags="llmSdk")
-System_Ext(llm, "External LLM Service", "Configured model service used for explanation and guidance")
+System(aiService, "AI Service", "Hostable, reusable open-source grant deliverable. Holds provider credentials.", $tags="proposal")
+System_Ext(llm, "AI Provider Model", "External model operated by the provider")
 System_Ext(canton, "Canton Services and Ledger", "Executes existing authorized Canton operations")
 System_Ext(dapps, "Supported dApps", "Request supported wallet interactions")
 
 Rel(users, wallet, "Uses, reviews, approves or rejects")
 Rel(wallet, sdk, "Uses for supported dApp interaction")
 Rel(sdk, wallet, "Provides supported requests and receives responses")
-Rel(wallet, llmSdk, "Agentic UX UI uses for explanation and guidance")
-Rel(llmSdk, llm, "Sends model requests and receives responses")
+Rel(wallet, aiService, "Assistant is the first client, via its embedded LLM SDK")
+Rel(aiService, llm, "Calls at least one provider")
 Rel(wallet, gateway, "Hands off only explicitly approved actions")
 Rel(sdk, gateway, "Routes supported wallet requests")
 Rel(gateway, canton, "Uses existing wallet route")
@@ -35,10 +38,6 @@ note right of wallet
   or execute a binding action.
 end note
 
-skinparam rectangle<<llmSdk>> {
-    BackgroundColor #2F80ED
-    FontColor #FFFFFF
-    BorderColor #1B5EAA
-}
+
 SHOW_LEGEND()
 @enduml
