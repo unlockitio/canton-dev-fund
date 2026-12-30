@@ -20,9 +20,9 @@
 
 This proposal responds to [RFP #14, Wallet and dApp Integration tooling](../../2026-2028-strategic-roadmap.md). It funds an Apache-2.0 **Agentic UX package** for the Open Source Reference Wallet: an explain-first assistant that tells a user what they can do in the wallet right now, what an action requires, and what it will do, then prepares that action as a non-binding draft for the wallet's existing review, approval and signing route: review and user approval come before signing or execution.
 
-Unlockit delivers the package in its fork of [`canton-network/wallet`](https://github.com/canton-network/wallet), the repository behind the approved [Open Source Reference Wallet proposal #90](../../proposals/2026-03-DA-proposal-open-source-reference-wallet.md). The assistant is modular and opt-in: with it toggled off, the standard wallet journeys keep working, and the wallet's own review still shows Clear Signing descriptions for supported transactions.
+Unlockit delivers the package in its fork of [`canton-network/wallet`](https://github.com/canton-network/wallet), the repository behind the approved [Open Source Reference Wallet proposal #90](../../proposals/2026-03-DA-proposal-open-source-reference-wallet.md). The assistant is modular and opt-in: with it toggled off, the standard wallet journeys keep working.
 
-Building on the draft [Clear Signing standard (CIP-TBD, PR #299)](https://github.com/canton-foundation/cips/pull/299) and [its discussion](https://github.com/canton-foundation/cips/pull/299#discussion_r4797916330), we propose to internationalize the Reference Wallet UI and browser extension, keeping English as the default and adding support for at least one other language. The wallet will show users readable descriptions of what they sign on applicable transactions, in their own language where available.
+Building on the draft [Clear Signing standard (CIP-TBD, PR #299)](https://github.com/canton-foundation/cips/pull/299) and [its discussion](https://github.com/canton-foundation/cips/pull/299#discussion_r4797916330), we propose to internationalize the Reference Wallet UI and browser extension, keeping English as the default and adding support for at least one other language. The wallet will show users readable descriptions of what they sign on applicable transactions, in their own language where available. These descriptions appear whether the assistant is on or off.
 
 The grant also funds an explicit upstream path, two upstream PRs (internationalization with the shared Clear Signing component, then the assistant package on top of it) eligible for payment separately under the Milestone 4 terms, and evidence of independent teams adopting the package.
 
@@ -89,7 +89,7 @@ Five components take a request from question to reviewable draft:
 
 #### Authority boundary
 
-Each step has a clear owner: the agent explains and prepares, the user explicitly approves every binding action, and the wallet and Wallet Gateway authorize and sign through the existing route. Keys, signing, custody and recurring or scheduled payments stay outside the package.
+Each step has a clear owner: the agent explains and prepares, the user explicitly approves every binding action, and the wallet and Wallet Gateway authorize and sign through the existing route. Keys, signing and custody stay with the wallet, outside the package.
 
 ### 3. Architectural Alignment
 
@@ -136,11 +136,11 @@ The wallet keeps English as its default and adds support for at least one other 
 | M4: upstream contribution | Assistant and internationalization PRs submitted in weeks 21-22, then maintainer review |
 | M5: adoption | 12 months from Milestone 3 acceptance |
 
-Weeks count from grant acceptance. Milestones 1-3 run in sequence: Milestone 1 starts once the grant is accepted, and Milestones 2 and 3 start once the previous milestone is accepted. Milestones 1 and 2 also need their upstream surface to be ready. Milestones 4 and 5 both start at Milestone 3 acceptance. A later start moves the dates, not the duration or funding. Unlockit reports upstream readiness to the Committee, with evidence. If Unlockit delivers Milestone 1 or 2 late, payment is paused until delivery and acceptance.
+Weeks count from grant acceptance. Milestones 1-3 run in sequence: Milestone 1 starts once the grant is accepted, and Milestones 2 and 3 start once the previous milestone is accepted. Milestones 4 and 5 both start at Milestone 3 acceptance. If the grant is approved later than planned, the dates move by the same amount. The time the Committee takes to accept a milestone also moves the dates that follow. Duration and funding stay the same. If Unlockit delivers Milestone 1 or 2 late, payment is paused until delivery and acceptance.
 
 ### Milestone 1: reference wallet UI
 
-- **Committed Date:** end of week 8. Required upstream surface: the integration-ready reference wallet UI.
+- **Committed Date:** end of week 8. Starting point: the reference wallet UI as it stands when the grant begins.
 - **Focus:** the opt-in assistant, the separate AI service and multi-language support in the reference wallet UI.
 - **Deliverables / Value Metrics:**
   - Design discussion opened with the `canton-network/wallet` maintainers before implementation
@@ -153,7 +153,7 @@ Weeks count from grant acceptance. Milestones 1-3 run in sequence: Milestone 1 s
 
 ### Milestone 2: Agentic UX for the browser extension
 
-- **Committed Date:** end of week 16. Required upstream surface: a documented, testable browser-extension surface.
+- **Committed Date:** end of week 16. This assumes the browser extension is ready to build on when Milestone 2 starts. If it is delayed, Unlockit and the Committee will discuss how to adjust the dates.
 - **Focus:** the same assistant and languages in the browser extension.
 - **Deliverables / Value Metrics:**
   - Assistant running in the extension, with the AI service and provider-operated model running outside it
@@ -256,7 +256,7 @@ Unlockit requests 3,000,000 CC, subject to Tech & Ops Committee review before ap
 | Milestone 5: adoption | Adoption | 240,000 CC per verified independent adopter, up to five adopters (maximum 1,200,000 CC) |
 | **Total** | | **3,000,000 CC** |
 
-Milestones 1-3 together are capped at 40% of the total. Each milestone has a fixed amount, paid only once it is delivered and accepted. An upstream delay moves the start of Milestone 1 or 2 and keeps the funding. Milestones 4 and 5 together are 60%, contingent on payment eligibility under the Milestone 4 terms and on adoption evidence: if neither materializes, that 60% is not paid at all. Adoption payments are capped at the Milestone 5 share.
+Milestones 1-3 together are capped at 40% of the total. Each milestone has a fixed amount, paid only once it is delivered and accepted. Work starts from the Reference Wallet as it stands when the grant begins. Milestones 1 and 2 do not depend on every upstream feature being finished. Where one is incomplete, Unlockit builds on what is available and documents any resulting limitation. A limitation caused by the incomplete upstream feature does not by itself block acceptance; all other milestone deliverables still apply. Milestones 4 and 5 together are 60%, contingent on payment eligibility under the Milestone 4 terms and on adoption evidence: if neither materializes, that 60% is not paid at all. Adoption payments are capped at the Milestone 5 share.
 
 ### Funding Locking
 
@@ -301,7 +301,11 @@ Without a shared reference pattern, each team that adds an assistant to a wallet
 
 ## Maintenance
 
-Unlockit maintains the package through the grant period, documenting ownership, issue handling, security disclosure, releases and tracking of relevant upstream changes. Unlockit offers to help maintain the contributions during the adoption window and for one additional year after the grant ends. Unlockit is also open to helping maintain the wider Reference Wallet if its maintainers agree, without assuming ownership. This offer does not extend the grant or adoption window, change funding, or add an acceptance or payment condition to Milestone 5. Maintenance does not imply operating hosted agent services or customer-specific integrations. If either Milestone 4 PR remains unmerged and maintenance stops, the Apache-2.0 code stays public with 90 days notice, and repository rights are offered to the Foundation or an agreed successor.
+Unlockit maintains the package through the grant period, documenting ownership, issue handling, security disclosure, releases and tracking of relevant upstream changes.
+
+For each Milestone 4 pull request that merges upstream, Unlockit offers to help maintain the merged contributions for the rest of the grant and for one year after it ends. Unlockit is also open to discussing a broader or longer-term role in maintaining the Reference Wallet with its maintainers. This offer does not extend the grant or adoption window, change funding, or add an acceptance or payment condition to Milestone 5. Maintenance does not imply operating hosted agent services or customer-specific integrations.
+
+If Unlockit plans to stop maintaining the fork, it will notify adopters in advance and offer to hand over the repository to the Foundation or an agreed successor. The code will remain public under Apache 2.0.
 
 ---
 
@@ -313,7 +317,7 @@ Unlockit maintains the package through the grant period, documenting ownership, 
 - **Stale state.** A draft may no longer match current wallet state. The review route revalidates or rejects stale drafts before approval.
 - **Hashing library availability.** If the RFP #14 prepared-transaction hashing library is not published or merged in time, the hash-coverage part of the explanation is not shipped and no claim about it is made; the transaction explanation falls back to `core-tx-visualizer` alone, and the dependency status is recorded in the milestone evidence.
 - **Interface drift.** Wallet Gateway, dApp SDK or upstream interface changes may break the integration. Compatibility claims require versioned tests and a recorded baseline.
-- **Upstream timing.** Maintainer review, upstream merge and the extension surface are outside our control. An upstream delay moves the start of Milestone 1 or 2 and does not consume the adoption window, which opens only at Milestone 3 acceptance. Milestone 4 uses a concrete review checklist and allows Committee assessment under its terms when maintainers are silent or give reasons unrelated to the checklist.
+- **Upstream timing.** Maintainer review, upstream merge and the extension surface are outside our control. Incomplete upstream features do not move the Milestone 1 or 2 dates; Unlockit builds on what is available and documents any resulting limitation. The plan assumes the browser extension is ready to build on when Milestone 2 starts; if it is delayed, Unlockit and the Committee will discuss how to adjust the dates. The adoption window opens only at Milestone 3 acceptance. Milestone 4 uses a concrete review checklist and allows Committee assessment under its terms when maintainers are silent or give reasons unrelated to the checklist.
 - **Adoption.** Independent adoption is outside our control. Adoption terms and acceptable evidence must be agreed with the Foundation before approval.
 
 ---
