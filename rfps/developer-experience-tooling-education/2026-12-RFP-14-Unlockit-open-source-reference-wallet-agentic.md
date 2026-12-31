@@ -85,7 +85,7 @@ Five components take a request from question to reviewable draft:
 
 **Opt-in.** Teams choose whether to include the assistant when they build the wallet, or turn it on and off in a running wallet. The standard wallet works fully without it, or if the AI model is unavailable.
 
-**AI service and inference.** The wallet assistant is the first client of a separate, hostable, reusable open-source AI service. Its embedded LLM SDK calls the service, which connects to at least one working AI provider in Milestone 1. The AI service gives preference to models available through OpenAI-compatible APIs, whether directly from a provider or through a gateway. The service may also support a lightweight local model through an OpenAI-compatible API. Whoever deploys the AI service configures their own provider credentials in it. Wallet users do not need to supply any. The service stores and uses those credentials without passing them to the wallet. Requests leaving the wallet include only the context needed for the request, never wallet secrets or raw browser storage. Other applications can reuse the service; this proposal does not commit to integrating them.
+**AI service and inference.** The wallet assistant is the first client of a separate, hostable, reusable open-source AI service. The web wallet and the browser extension both use it through an embedded LLM SDK. The service supports OpenAI-compatible and Anthropic-compatible APIs, whether directly from a provider or through a gateway. The service may also support a lightweight local model through an OpenAI-compatible API. The service is preconfigured for a free model, for testing and demos with test data only, and includes setup instructions. No provider keys are included in the repository. Whoever deploys the AI service configures their own provider credentials in it. Wallet users do not need to supply any. The service stores and uses those credentials without passing them to the wallet. Requests leaving the wallet include only the context needed for the request, never wallet secrets or raw browser storage. Other applications can reuse the service; this proposal does not commit to integrating them.
 
 #### Authority boundary
 
@@ -106,7 +106,7 @@ This proposal builds on the [Open Source Reference Wallet (#90)](../../proposals
 
 #### Architectural views
 
-The assistant uses an embedded LLM SDK to call the separately hosted AI service delivered under this grant. The AI service calls the provider-operated model. Neither the service nor the model participates in the Wallet Gateway approval, authorization or signing route.
+The assistant uses an embedded LLM SDK to call the separately hosted AI service delivered under this grant. The AI service normally calls a provider-operated model. Neither the service nor the model participates in the Wallet Gateway approval, authorization or signing route.
 
 ![System Context Diagram](../../proposals/assets/img/open-source-reference-wallet-agentic-system-context.svg) ([PlantUML source](../../proposals/assets/puml/open-source-reference-wallet-agentic-system-context.puml))
 
@@ -115,7 +115,7 @@ The wallet has two interfaces: the **Wallet UI** on the web and the **Browser Ex
 - **Web:** the Wallet UI shows balances, assets, history and supported actions, and describes a transaction before the user sends it for approval. The user approves it on the **Wallet Gateway** approval page, and the Gateway signs and submits it.
 - **Extension:** the user approves on the extension's own approval screen, and the extension signs the transaction and submits it directly to the Canton ledger.
 
-The shared **Clear Signing** library reads descriptors for supported transactions and provides the same description in the Wallet UI, on the Gateway approval page and in the extension. It also gives the assistant context for its explanations. Both assistants call one separate **AI service**, which calls the provider-operated model. The service and the model are outside the wallet. The LLM SDK is client code embedded in the assistants.
+The shared **Clear Signing** library reads descriptors for supported transactions and provides the same description in the Wallet UI, on the Gateway approval page and in the extension. It also gives the assistant context for its explanations. Both assistants call one separate **AI service**, which normally calls a provider-operated model. The service and the model are outside the wallet. The LLM SDK is client code embedded in the assistants.
 
 ![Container Diagram](../../proposals/assets/img/open-source-reference-wallet-agentic-container.svg) ([PlantUML source](../../proposals/assets/puml/open-source-reference-wallet-agentic-container.puml))
 
@@ -156,7 +156,7 @@ If Unlockit delivers Milestone 1 or 2 late, payment is paused until delivery and
 - **Deliverables / Value Metrics:**
   - **Upstream design discussion:** Design discussion opened with the `canton-network/wallet` maintainers before implementation
   - **Wallet assistant:** Explains assets and actions, prepares drafts for supported actions, and hands them off to the existing transaction review flow.
-  - **AI service:** Separate hostable, reusable open-source AI service, with public source and hosting and client setup instructions. Demonstrate the wallet assistant as its first client, working end to end through the service with at least one AI provider. Provider credentials are configured in the AI service, not in the wallet.
+  - **AI service:** Separate hostable, reusable open-source AI service, with public source and hosting and client setup instructions. Demonstrate the wallet assistant as its first client, working end to end through the service with at least one AI provider. Support OpenAI-compatible and Anthropic-compatible APIs, and include a default configuration for a free model, for testing, with setup instructions. Provider credentials are configured in the AI service, not in the wallet.
   - **Gateway approval page and translation:** Wallet Gateway approval page redesigned to show a plain-language description and the key details first for supported transactions, with technical details still available, and the full Gateway UI available in the same languages as the Wallet UI
   - **Gateway hash check:** FTP's [hashing library](https://www.npmjs.com/package/@canton-network/core-tx-hashing) integrated into the Wallet Gateway approval page, which shows whether the hash to be signed matches the transaction shown, with its compatibility validated and the version used and any limitations recorded in the milestone evidence
   - **Clear Signing:** Draft [Clear Signing (CIP-TBD, PR #299)](https://github.com/canton-foundation/cips/pull/299) demonstrated on applicable transactions, with labels in the user's language where available and publication of the revision used and the cases covered and not covered
