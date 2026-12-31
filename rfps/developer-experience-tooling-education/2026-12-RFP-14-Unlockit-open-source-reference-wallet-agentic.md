@@ -61,7 +61,7 @@ In the first release a user can:
 
 ### 2. Implementation Mechanics
 
-The assistant is an opt-in module inside the reference wallet. It takes a user's question or a dApp request, explains it in the context of that wallet, and prepares a draft when an action is needed. The package provides the components for this, and the authority boundary keeps every decision with the user and every signature with the Wallet Gateway or the browser extension.
+The assistant is an opt-in module inside the reference wallet. It takes a user's question or a dApp request, explains it in the context of that wallet, and prepares a draft when an action is needed. The package provides the components for this.
 
 #### What the user can do
 
@@ -85,7 +85,7 @@ Five components take a request from question to reviewable draft:
 
 **Opt-in.** Teams choose whether to include the assistant when they build the wallet, or turn it on and off in a running wallet. The standard wallet works fully without it, or if the AI model is unavailable.
 
-**AI service and inference.** The wallet assistant is the first client of a separate, hostable, reusable open-source AI service. Its embedded LLM SDK calls the service, which connects to at least one working AI provider in Milestone 1. The AI service gives preference to models available through OpenAI-compatible APIs, whether directly from a provider or through a gateway. The service may also support a lightweight local model through an OpenAI-compatible API. The service holds the provider credentials; wallet users do not supply them. Requests leaving the wallet include only the context needed for the request, never wallet secrets or raw browser storage. Other applications can reuse the service; this proposal does not commit to integrating them.
+**AI service and inference.** The wallet assistant is the first client of a separate, hostable, reusable open-source AI service. Its embedded LLM SDK calls the service, which connects to at least one working AI provider in Milestone 1. The AI service gives preference to models available through OpenAI-compatible APIs, whether directly from a provider or through a gateway. The service may also support a lightweight local model through an OpenAI-compatible API. Whoever deploys the AI service configures their own provider credentials in it. Wallet users do not need to supply any. The service stores and uses those credentials without passing them to the wallet. Requests leaving the wallet include only the context needed for the request, never wallet secrets or raw browser storage. Other applications can reuse the service; this proposal does not commit to integrating them.
 
 #### Authority boundary
 
@@ -110,7 +110,7 @@ The assistant uses an embedded LLM SDK to call the separately hosted AI service 
 
 ![System Context Diagram](../../proposals/assets/img/open-source-reference-wallet-agentic-system-context.svg) ([PlantUML source](../../proposals/assets/puml/open-source-reference-wallet-agentic-system-context.puml))
 
-The wallet has two interfaces: the **Wallet UI** on the web and the **Browser Extension**. Each can include an optional assistant that prepares drafts but never approves or signs. The two assistants make up the **Agentic UX UI**, which holds the components described above.
+The wallet has two interfaces: the **Wallet UI** on the web and the **Browser Extension**. Each can include an optional assistant. The two assistants make up the **Agentic UX UI**, which holds the components described above.
 
 - **Web:** the Wallet UI shows balances, assets, history and supported actions, and describes a transaction before the user sends it for approval. The user approves it on the **Wallet Gateway** approval page, and the Gateway signs and submits it.
 - **Extension:** the user approves on the extension's own approval screen, and the extension signs the transaction and submits it directly to the Canton ledger.
@@ -145,7 +145,7 @@ Milestones 1–3 cover delivery and testing in Unlockit’s fork (40% of the gra
 
 Weeks count from the date the grant is approved. Milestones 1-3 run in sequence: Milestone 1 starts on that date, and Milestones 2 and 3 each start when the previous milestone is delivered, without waiting for Committee acceptance. Milestones 4 and 5 both start when Milestones 1-3 have been delivered.
 
-The deadlines for Milestones 2 and 3 stay at the end of weeks 16 and 20, counted from grant approval, even if an earlier milestone is delivered late. The terms for a browser extension delay in Milestone 2 still apply. Duration and the agreed funding amounts stay the same. Incomplete upstream features do not change the M1 or M2 deadlines. Unlockit builds on what is available and documents any resulting limitations. The M2 exception for a delayed browser extension still applies.
+The deadlines for Milestones 2 and 3 stay at the end of weeks 16 and 20, counted from grant approval, even if an earlier milestone is delivered late. Duration and the agreed funding amounts stay the same. Incomplete upstream features do not change the Milestone 1 or 2 deadlines. Unlockit builds on what is available and documents any resulting limitations. The browser extension delay exception in Milestone 2 still applies.
 
 If Unlockit delivers Milestone 1 or 2 late, payment is paused until delivery and acceptance. For each of Milestones 1-3, every full two weeks of delay past its deadline that is attributable to Unlockit reduces that milestone's payment by 10% of its amount, up to a maximum reduction of 20%.
 
@@ -156,7 +156,7 @@ If Unlockit delivers Milestone 1 or 2 late, payment is paused until delivery and
 - **Deliverables / Value Metrics:**
   - **Upstream design discussion:** Design discussion opened with the `canton-network/wallet` maintainers before implementation
   - **Wallet assistant:** Explains assets and actions, prepares drafts for supported actions, and hands them off to the existing transaction review flow.
-  - **AI service:** Separate hostable, reusable open-source AI service, with public source and hosting and client setup instructions. Demonstrate the wallet assistant as its first client, working end to end through the service with at least one AI provider. The service holds provider credentials; wallet users do not supply them.
+  - **AI service:** Separate hostable, reusable open-source AI service, with public source and hosting and client setup instructions. Demonstrate the wallet assistant as its first client, working end to end through the service with at least one AI provider. Provider credentials are configured in the AI service, not in the wallet.
   - **Gateway approval page and translation:** Wallet Gateway approval page redesigned to show a plain-language description and the key details first for supported transactions, with technical details still available, and the full Gateway UI available in the same languages as the Wallet UI
   - **Gateway hash check:** FTP's [hashing library](https://www.npmjs.com/package/@canton-network/core-tx-hashing) integrated into the Wallet Gateway approval page, which shows whether the hash to be signed matches the transaction shown, with its compatibility validated and the version used and any limitations recorded in the milestone evidence
   - **Clear Signing:** Draft [Clear Signing (CIP-TBD, PR #299)](https://github.com/canton-foundation/cips/pull/299) demonstrated on applicable transactions, with labels in the user's language where available and publication of the revision used and the cases covered and not covered
@@ -182,7 +182,7 @@ If Unlockit delivers Milestone 1 or 2 late, payment is paused until delivery and
 - **Closure condition:** Milestones 1-3 are accepted and paid before closure.
 - **Focus:** a reviewed, reproducible Apache-2.0 release.
 - **Deliverables / Value Metrics:**
-  - **Threat model and data-minimization policy:** Provide both.
+  - **Threat model and data-minimization policy:** Document what could go wrong, what safeguards address those risks, and what information the assistant may send to the AI model.
   - **Internal security and privacy review before release:** In-depth review. Verify that the assistant sends the model only the information needed for each request and treats wallet and dApp content as data, not instructions.
   - **Independent security review, if requested:** If the Committee requests an independent security review, Unlockit will arrange it once the scope and cost are separately agreed based on the reviewer’s quote.
   - **Language review:** Fluent-speaker check of the review, approval and Clear Signing text, including the Wallet Gateway approval page, in each additional language before release
@@ -191,7 +191,7 @@ If Unlockit delivers Milestone 1 or 2 late, payment is paused until delivery and
 
 ### Milestone 4: Upstream contribution
 
-- **Focus:** offer the work to `canton-network/wallet` as two separate PRs. The internationalization PR comes first and stands alone. The assistant package PR builds on it: both can be reviewed in parallel, and the assistant package PR merges after the internationalization PR. The goal is for merged contributions to be maintained as part of ongoing Reference Wallet maintenance, without assuming any commitment from upstream maintainers.
+- **Focus:** bring the work from the fork to the standard required by the canonical repository, [`canton-network/wallet`](https://github.com/canton-network/wallet), so that every team using the Reference Wallet can benefit. It is offered as two separate PRs. The internationalization PR comes first and stands alone. The assistant package PR builds on it: both can be reviewed in parallel, and the assistant package PR merges after the internationalization PR. Unlockit offers to help maintain merged contributions and is open to a broader role in maintaining the canonical Reference Wallet, as described under Maintenance.
 - **Committed Date:** submit both PRs ready for review within two weeks of Milestone 3 delivery. Review and merge then follow the time limits below, independently of the adoption window.
 - **Deliverables / Value Metrics:**
   - **Internationalization PR (100,000 CC):** a separate upstream PR to `canton-network/wallet` that meets this checklist:
@@ -214,7 +214,7 @@ If Unlockit delivers Milestone 1 or 2 late, payment is paused until delivery and
 **How each PR is decided.** Each PR has its own review, decision and payment under the rules below, and the merge order above applies.
 - **Review:** maintainers have two months from the review-ready submission, and one month from each resubmission, to merge the PR or refuse it in writing, naming the unmet checklist item or serious issue.
 - **Corrections:** after a written refusal, Unlockit either resubmits within 30 days with reproducible evidence of the fix, at most twice per PR and once for a serious issue, or disputes the refusal before the Committee within two weeks.
-- **Committee:** Unlockit may ask the Tech & Ops Committee once per PR, within two weeks of an unanswered review deadline or a disputed written refusal. The Committee decides within two months; its decision is final and no corrections follow it. If it finds the checklist met and no serious issue, the PR is paid without a merge. If it does not decide, the PR is paid, unless a checklist item was not resubmitted with evidence of the fix after the latest refusal naming it, or a serious issue has not been confirmed as fixed by the maintainers or the Committee; in that case the refusal stands.
+- **Committee:** Unlockit may ask the Tech & Ops Committee once per PR, within two weeks of an unanswered review deadline or a disputed written refusal. The Committee decides within two months; its decision is final for payment of that PR and no corrections follow it. Merging remains the maintainers' decision. If it finds the checklist met and no serious issue, the PR is paid without a merge. If it does not decide, the PR is paid, unless a checklist item was not resubmitted with evidence of the fix after the latest refusal naming it, or a serious issue has not been confirmed as fixed by the maintainers or the Committee; in that case the refusal stands.
 - **Missed deadlines:** if Unlockit misses a deadline to submit, resubmit or ask the Committee, that PR is not paid.
 - **Serious issues**, shown with reproducible evidence: the assistant can approve, sign, submit or execute without the user's explicit approval; keys, secrets or raw browser storage leave the wallet or reach the model; or a vulnerability rated CVSS 7.0 or above.
 
@@ -262,7 +262,7 @@ Material scope, milestone, funding, licensing, model, privacy or integration cha
 
 **Total Funding Request:** 3,000,000 CC
 
-Unlockit requests 3,000,000 CC, subject to Tech & Ops Committee review before approval. Delivery is 40% of the total and adoption plus upstream is 60%.
+Unlockit requests 3,000,000 CC, subject to Tech & Ops Committee review before approval.
 
 ### Payment Breakdown by Milestone
 
@@ -279,7 +279,7 @@ Milestones 1-3 together are capped at 40% of the total. Each milestone has a fix
 
 ### Funding Locking
 
-Unlockit will set aside at least 25% of each payment it receives for Milestones 1-3 and maintain that reserve until the end of the grant, including the Milestone 5 adoption window. No specific custody or locking arrangement is required. Unlockit may lock the funds or use a yield-bearing arrangement, provided the required reserve is maintained throughout that period. The 40% delivery cap remains unchanged.
+Unlockit will set aside at least 25% of each payment it receives for Milestones 1-3 and maintain that reserve until the end of the grant, including the Milestone 5 adoption window. No specific custody or locking arrangement is required. Unlockit may lock the funds or use a yield-bearing arrangement, provided the required reserve is maintained throughout that period.
 
 ### Volatility Stipulation
 
@@ -289,7 +289,7 @@ The grant amounts are fixed in Canton Coin throughout the grant, including the 1
 
 ## Co-Marketing
 
-Subject to Foundation agreement, Unlockit will support: a coordinated announcement; an architecture article on the preparation, approval and signing responsibilities; a recorded walkthrough of discovery, preparation, review, approval, rejection and recovery; a clone-and-run tutorial; a joint post with each verified adopter who agrees to participate; and publication of test evidence, compatibility records and limitations. Commercial product marketing and customer-specific integrations stay outside grant scope.
+Subject to Foundation agreement, Unlockit will support: a coordinated announcement; an architecture article on the preparation, approval and signing responsibilities; a recorded walkthrough of discovery, preparation, review, approval, rejection and recovery; a clone-and-run tutorial; a joint post with each verified adopter who agrees to participate; and publication of test evidence, compatibility records and limitations.
 
 ---
 
@@ -297,9 +297,9 @@ Subject to Foundation agreement, Unlockit will support: a coordinated announceme
 
 Using a wallet should be as simple as asking a question or choosing what to do next. A user can ask how to send a payment, get an explanation in plain language and review a draft before deciding whether to approve it. The wallet can also suggest a next step based on what’s happening at the time, such as “Explain this pending request.” Tapping it asks the assistant for help without typing a prompt or approving a transaction.
 
-Showing what matters for the task at hand helps people get to the next step without sorting through unfamiliar menus or technical details. For someone new to digital wallets, it also makes it easier to understand what they’re approving. A text interface is a starting point for future voice interfaces, which could help people who find speaking easier than typing or navigating menus.
+Showing what matters for the task at hand helps people get to the next step without sorting through unfamiliar menus or technical details. For someone new to digital wallets, it also makes it easier to understand what they’re approving.
 
-Consumer adoption is easier when people can start in a familiar app or choose the interaction that suits them at the time. In the wallet, that could mean tapping a suggested action or typing a question. In the future, voice or a messaging app such as WhatsApp or Telegram could offer other ways to start. Users would still review and approve transactions in the wallet.
+Consumer adoption is easier when people can start in a familiar app or choose the interaction that suits them at the time. In the wallet, that could mean tapping a suggested action or typing a question. In the future, voice could help people who find speaking easier than typing, and a messaging app such as WhatsApp or Telegram could offer another way to start. Users would still review and approve transactions in the wallet.
 
 Language matters most when money is about to move. A translated interface helps people get started; Clear Signing helps them understand what they’re about to sign. Together, they let people use the wallet and review supported transactions in a language they understand, where translations are available.
 
@@ -316,8 +316,8 @@ Putting these capabilities in the Reference Wallet gives wallet providers a work
 **How this fits with adjacent work.**
 
 - **[Open Source Reference Wallet (#90)](https://github.com/canton-foundation/canton-dev-fund/pull/90).** The web wallet and browser extension provide the foundation for the assistant. Unlockit adds guided actions and reviewable drafts to those interfaces while keeping the existing approval and signing flows.
-- **[Wallet Gateway Reference Implementation (#109)](https://github.com/canton-foundation/canton-dev-fund/pull/109).** This proposal builds on the Gateway’s existing transaction review and approval flow and makes the approval screen easier to use. It puts a plain-language description of the transaction and the details that matter to the user first, while keeping technical details available for inspection. It follows the [draft Clear Signing specification (PR #299)](https://github.com/canton-foundation/cips/pull/299) for supported transactions and translates the full Gateway UI. The underlying approval and signing flow stays in place.
-- [BlockBot](https://github.com/canton-foundation/canton-dev-fund/pull/1056) proposes conversational access through WhatsApp. This proposal starts inside the Reference Wallet’s web interface and browser extension, where users already manage their assets. A future messaging gateway for WhatsApp or Telegram could reuse the AI service and the same approach to preparing drafts. A user could start a request in chat, then review and approve the transaction in the wallet.
+- **[Wallet Gateway Reference Implementation (#109)](https://github.com/canton-foundation/canton-dev-fund/pull/109).** Milestone 6 of #109 covers transaction visualization and review for the Gateway. This proposal builds on that work and adds an assistant that prepares drafts from a user's request, and one shared transaction description across the web wallet, the Gateway and the extension. On the Gateway approval screen, it puts a plain-language description of the transaction and the details that matter to the user first, while keeping technical details available for inspection. It follows the [draft Clear Signing specification (PR #299)](https://github.com/canton-foundation/cips/pull/299) for supported transactions and translates the full Gateway UI. The underlying approval and signing flow stays in place.
+- [BlockBot](https://github.com/canton-foundation/canton-dev-fund/pull/1056) proposes conversational access through WhatsApp. This proposal starts inside the Reference Wallet’s web interface and browser extension, where users already manage their assets. A future messaging gateway for WhatsApp or Telegram could reuse the AI service and the same approach to preparing drafts.
 - [Canton ClearSign](https://github.com/canton-foundation/canton-dev-fund/pull/82) proposed clearer transaction review in a separate wallet. This proposal brings readable descriptions into the Reference Wallet’s existing flows through a shared Clear Signing library. Other wallets could reuse that approach to explain supported transactions in more languages, without having to adopt the assistant.
 - [FTP’s approved proposal](https://github.com/canton-foundation/canton-dev-fund/pull/617) delivered a [published hashing library](https://www.npmjs.com/package/@canton-network/core-tx-hashing). Unlockit uses it to show, on the Gateway and browser extension approval screens, whether the hash about to be signed matches the transaction displayed. This gives other wallet teams a working example of how to present the check to users without changing the existing signing flow.
 
@@ -329,7 +329,7 @@ Putting these capabilities in the Reference Wallet gives wallet providers a work
 
 Unlockit maintains the package through the grant period, documenting ownership, issue handling, security disclosure, releases and tracking of relevant upstream changes.
 
-For each Milestone 4 pull request that merges upstream, Unlockit offers to help maintain the merged contributions for the rest of the grant and for one year after it ends. Unlockit is also open to discussing a broader or longer-term role in maintaining the Reference Wallet with its maintainers. This offer does not extend the grant or adoption window, change funding, or add an acceptance or payment condition to Milestone 5. Maintenance does not imply operating hosted agent services or customer-specific integrations.
+For each Milestone 4 pull request that merges upstream, Unlockit offers to help maintain the merged contributions for the rest of the grant and for one year after it ends. Unlockit is also open to discussing a broader or longer-term role in maintaining the Reference Wallet with its maintainers. This offer does not extend the grant or adoption window, change funding, or add an acceptance or payment condition to Milestone 5. Maintenance does not imply operating hosted agent services.
 
 If Unlockit plans to stop maintaining the fork, it will notify adopters in advance and offer to hand over the repository to the Foundation or an agreed successor. The code will remain public under Apache 2.0.
 
