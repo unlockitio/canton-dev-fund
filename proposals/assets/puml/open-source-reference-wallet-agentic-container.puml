@@ -16,7 +16,7 @@ AddElementTag("existing", $bgColor="#D9D9D9", $fontColor="#222222", $borderColor
 Person(user, "End User", "Uses wallet journeys and explicitly approves or rejects actions")
 System_Ext(llm, "AI Provider Model", "External model operated by the provider")
 System(aiService, "AI Service", "Hostable, reusable open-source grant deliverable. Holds provider credentials.", $tags="proposal")
-Container(clearSigning, "Shared Clear Signing Library", "Library, not a hosted service", "Reads descriptors and provides the same readable description in the Wallet UI, the Gateway approval page and the browser extension. Does not approve or sign.", $tags="proposal")
+Container(clearSigning, "Shared Clear Signing Library", "Library, not a hosted service. Builds on canton-network/wallet where available", "Reads descriptors and provides the same readable description in the Wallet UI, the Gateway approval page and the browser extension. Does not approve or sign.", $tags="proposal")
 System_Boundary(wallet, "Open Source Reference Wallet") {
     Container_Boundary(agent, "Agentic UX UI") {
         Component(assistant, "Agentic Wallet UI", "Optional assistant in the Wallet UI", "Explains context, guides supported journeys, and presents non-binding drafts for user review.", $tags="proposal")
