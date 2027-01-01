@@ -6,7 +6,7 @@
 | **Organization** | Unlockit |
 | **RFP** | RFP-14, Wallet and dApp Integration tooling (Developer Experience, Tooling & Education) |
 | **Champion** | [David Richards, Digital Asset](https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md) (david.richards@digitalasset.com) |
-| **Total Funding Request** | 3,000,000 CC |
+| **Total Funding Request** | 2,900,000 CC |
 | **Project Duration** | 20 weeks of delivery (Milestones 1-3). From Milestone 3 delivery: assistant package and internationalization PRs submitted within 2 weeks, then reviewed under the Milestone 4 time limits, and a 12-month adoption window (Milestone 5) |
 | **Status** | Draft |
 | **PR** | _not yet opened_ |
@@ -24,7 +24,7 @@ Unlockit delivers the package in [`unlockitio/wallet`](https://github.com/unlock
 
 The web wallet, Wallet Gateway and browser extension keep English as the default and add at least one language. For supported transactions, all three show readable descriptions based on the [draft Clear Signing specification (PR #299)](https://github.com/canton-foundation/cips/pull/299), with or without the assistant.
 
-Unlockit requests 3,000,000 CC, with 40% for delivery and 60% for two upstream pull requests and verified adoption by independent teams.
+Unlockit requests 2,900,000 CC: approximately 40% for delivery, 17% for upstream merges and 43% for verified independent adoption.
 
 ---
 
@@ -132,7 +132,7 @@ Any unavoidable fork interface change includes migration and rollback guidance a
 
 ## Milestones and Deliverables
 
-Milestones 1–3 cover delivery and testing in Unlockit’s fork (40% of the grant). Their acceptance does not depend on upstream approval or adoption. Unlockit controls delivery in its fork. Milestone 4 covers two separately assessed upstream pull requests, and Milestone 5 covers verified adoption by independent teams (60% combined).
+Milestones 1–3 cover delivery and testing in Unlockit’s fork (approximately 40% of the grant). Their acceptance does not depend on upstream approval or adoption. Unlockit controls delivery in its fork. Milestone 4 covers two separately assessed upstream pull requests (approximately 17%), and Milestone 5 covers verified adoption by independent teams (approximately 43%).
 
 | Milestone | When, if on schedule |
 |---|---|
@@ -200,7 +200,7 @@ If Unlockit delivers Milestone 1 or 2 late, payment is paused until delivery and
     - lets teams add another language without code changes and includes a short guide
     - builds and passes the repository's CI on its own, without the assistant package PR
     - follows the repository's published contribution guidelines
-  - **Assistant package PR (500,000 CC):** a complete upstream PR to `canton-network/wallet` that meets this checklist:
+  - **Assistant package PR (400,000 CC):** a complete upstream PR to `canton-network/wallet` that meets this checklist:
     - contains the modular, opt-in package with its own message catalogs, documentation and tests
     - builds on the internationalization PR, uses its shared Clear Signing component, and passes the repository's CI against that base
     - keeps existing wallet journey tests passing with the assistant turned off
@@ -209,13 +209,13 @@ If Unlockit delivers Milestone 1 or 2 late, payment is paused until delivery and
   - **Public package:** The Apache-2.0 package stays public whatever the maintainers decide
 
 **How each PR is decided.** Each PR has its own review, decision and payment under the rules below, and the merge order above applies.
-- **Review:** maintainers have two months from the review-ready submission, and one month from each resubmission, to merge the PR or refuse it in writing, naming the unmet checklist item or serious issue.
-- **Corrections:** after a written refusal, Unlockit either resubmits within 30 days with reproducible evidence of the fix, at most twice per PR and once for a serious issue, or disputes the refusal before the Committee within two weeks.
-- **Committee:** Unlockit may ask the Tech & Ops Committee once per PR, within two weeks of an unanswered review deadline or a disputed written refusal. The Committee decides within two months; its decision is final for payment of that PR and no corrections follow it. Merging remains the maintainers' decision. If it finds the checklist met and no serious issue, the PR is paid without a merge. If it does not decide, the PR is paid, unless a checklist item was not resubmitted with evidence of the fix after the latest refusal naming it, or a serious issue has not been confirmed as fixed by the maintainers or the Committee; in that case the refusal stands.
-- **Missed deadlines:** if Unlockit misses a deadline to submit, resubmit or ask the Committee, that PR is not paid.
+- **Review:** Before submitting the PRs, Unlockit agrees the review process with the maintainers. Maintainers respond within two months of the review-ready submission and one month of each resubmission. They either merge the PR or explain in writing what needs to change or why it will not be merged, identifying the unmet checklist item or other specific concern.
+- **Corrections:** after a written explanation from the maintainers, Unlockit resubmits within 30 days with reproducible evidence of the fix, at most twice per PR and once for a serious issue.
+- **Committee:** If the maintainers do not respond within the agreed review period, Unlockit may ask the Committee to request a written response from the core team or ask the core team to appoint another reviewer. The maintainers retain the merge decision.
+- **Missed deadlines:** For each PR, every full two weeks of cumulative delay attributable to Unlockit beyond its submission or resubmission deadlines reduces that PR’s payment by 10%, up to a total reduction of 20%. Time spent waiting for maintainer review or merge does not count.
 - **Serious issues**, shown with reproducible evidence: the assistant can approve, sign, submit or execute without the user's explicit approval; keys, secrets or raw browser storage leave the wallet or reach the model; or a vulnerability rated CVSS 7.0 or above.
 
-A PR is paid on merge or under the Committee rule above. A refusal that stands means that PR is not paid; the other PR is still decided on its own checklist under these rules, and the other milestones are unaffected.
+Each PR is paid separately when it is merged into `canton-network/wallet`. If a PR is not merged, its payment is not due. Milestones 1–3 and 5 are unaffected.
 
 ### Milestone 5: Adoption
 
@@ -249,7 +249,7 @@ Milestone-specific criteria are listed above. Across milestones, the Tech & Ops 
 - **Internationalization.** The delivered surfaces, including the full Wallet Gateway UI, use English by default and support at least one additional language, all from message catalogs; missing translations fall back to English, and a further language can be added without code changes.
 - **Documentation.** Sufficient for another team to build, run, inspect and extend the package.
 
-**Value (Milestones 4-5).** The headline value metrics are two upstream PRs eligible for payment separately under the Milestone 4 terms, and five independent wallets or dApps integrating the package on a real path, on the evidence terms in Milestone 5.
+**Value (Milestones 4-5).** The headline value metrics are two upstream PRs merged and paid separately under the Milestone 4 terms, and five independent wallets or dApps integrating the package on a real path, on the evidence terms in Milestone 5.
 
 ---
 
@@ -257,22 +257,22 @@ Milestone-specific criteria are listed above. Across milestones, the Tech & Ops 
 
 Material scope, milestone, funding, licensing, model, privacy or integration changes follow the applicable Development Fund governance process.
 
-**Total Funding Request:** 3,000,000 CC
+**Total Funding Request:** 2,900,000 CC
 
-Unlockit requests 3,000,000 CC, subject to Tech & Ops Committee review before approval.
+Unlockit requests 2,900,000 CC, subject to Tech & Ops Committee review before approval.
 
 ### Payment Breakdown by Milestone
 
 | Milestone | Tranche | Payment |
 |---|---|---|
-| Milestone 1: reference wallet UI | Delivery | 550,000 CC upon committee acceptance |
-| Milestone 2: browser extension | Delivery | 400,000 CC upon committee acceptance |
-| Milestone 3: hardening and release | Delivery | 250,000 CC upon committee acceptance |
-| Milestone 4: upstream contribution | Upstream | up to 600,000 CC: 500,000 CC for the assistant package PR and 100,000 CC for the internationalization PR, paid separately under the Milestone 4 terms |
-| Milestone 5: adoption | Adoption | 240,000 CC per verified independent adopter, up to five adopters (maximum 1,200,000 CC) |
-| **Total** | | **3,000,000 CC** |
+| Milestone 1: reference wallet UI | Delivery | 500,000 CC upon committee acceptance |
+| Milestone 2: browser extension | Delivery | 375,000 CC upon committee acceptance |
+| Milestone 3: hardening and release | Delivery | 275,000 CC upon committee acceptance |
+| Milestone 4: upstream contribution | Upstream | up to 500,000 CC: 400,000 CC for the assistant package PR and 100,000 CC for the internationalization PR, each paid separately on merge under the Milestone 4 terms |
+| Milestone 5: adoption | Adoption | Up to 1,250,000 CC: 250,000 CC per verified independent adopter, up to five adopters. |
+| **Total** | | **2,900,000 CC** |
 
-Milestones 1-3 together are capped at 40% of the total. Each milestone has a fixed agreed amount, paid only once it is delivered and accepted, less any delay reduction that applies to Milestones 1-3. Work starts from the Reference Wallet as it stands when the grant begins. Milestones 1 and 2 do not depend on every upstream feature being finished. Where one is incomplete, Unlockit builds on what is available and documents any resulting limitation. A limitation caused by the incomplete upstream feature does not by itself block acceptance; all other milestone deliverables still apply. Milestones 4 and 5 together are 60%, contingent on payment eligibility under the Milestone 4 terms and on adoption evidence: if neither materializes, that 60% is not paid at all. Adoption payments are capped at the Milestone 5 share.
+Milestones 1-3 together total 1,150,000 CC, approximately 40% of the request. Each milestone has a fixed agreed amount, paid only once it is delivered and accepted. Work starts from the Reference Wallet as it stands when the grant begins. Milestones 1 and 2 do not depend on every upstream feature being finished. Where one is incomplete, Unlockit builds on what is available and documents any resulting limitation. A limitation caused by the incomplete upstream feature does not by itself block acceptance; all other milestone deliverables still apply. Milestone 4 is up to 500,000 CC, approximately 17%, paid only for PRs merged under the Milestone 4 terms. Milestone 5 is up to 1,250,000 CC, approximately 43%, contingent on adoption evidence. If neither materializes, that 1,750,000 CC is not paid at all. Adoption payments are capped at the Milestone 5 share.
 
 ### Funding Locking
 
@@ -280,7 +280,7 @@ Unlockit will set aside at least 25% of each payment it receives for Milestones 
 
 ### Volatility Stipulation
 
-The grant amounts are fixed in Canton Coin throughout the grant, including the 12-month adoption window. Unlockit bears the risk of price changes and will not seek a price adjustment. The agreed amounts may change only through a written amendment agreed in response to a material change in scope requested by the Committee. The delay reduction for Milestones 1-3 lowers the payment made, not the agreed amount, and applies without an amendment.
+The grant amounts are fixed in Canton Coin throughout the grant, including the 12-month adoption window. Unlockit bears the risk of price changes and will not seek a price adjustment. The agreed amounts may change only through a written amendment agreed in response to a material change in scope requested by the Committee.
 
 ---
 
@@ -318,7 +318,7 @@ Putting these capabilities in the Reference Wallet gives wallet providers a work
 - [Canton ClearSign](https://github.com/canton-foundation/canton-dev-fund/pull/82) proposed clearer transaction review in a separate wallet. This proposal brings readable descriptions into the Reference Wallet’s existing flows through a shared Clear Signing library. Other wallets could reuse that approach to explain supported transactions in more languages, without having to adopt the assistant.
 - [FTP’s approved proposal](https://github.com/canton-foundation/canton-dev-fund/pull/617) delivered a [published hashing library](https://www.npmjs.com/package/@canton-network/core-tx-hashing), which the browser extension already uses. This proposal does not repeat that work. It focuses on presenting transaction details, including the hash, clearly.
 
-**How to tell whether it creates value.** The demo produced during the grant will show that this experience works in the Reference Wallet. Upstream integration gives other teams a place to start, and verified use by independent wallets or dApps shows whether the work is useful beyond the original implementation. That is why 60% of the funding is tied to upstream contribution and verified adoption under Milestones 4 and 5.
+**How to tell whether it creates value.** The demo produced during the grant will show that this experience works in the Reference Wallet. Upstream integration gives other teams a place to start, and verified use by independent wallets or dApps shows whether the work is useful beyond the original implementation. That is why approximately 17% of the funding is tied to upstream merges under Milestone 4 and approximately 43% to verified independent adoption under Milestone 5.
 
 ---
 
