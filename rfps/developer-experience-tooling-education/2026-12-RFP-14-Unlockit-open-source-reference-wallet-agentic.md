@@ -26,6 +26,10 @@ The web wallet, Wallet Gateway and browser extension keep English as the default
 
 Unlockit requests 2,900,000 CC: approximately 40% for delivery, 17% for upstream merges and 43% for verified independent adoption.
 
+![Web wallet mockup with the assistant showing a transfer draft](../../proposals/assets/img/rfp-14-illustrations/01-web-wallet-draft.png)
+
+*Figure 1. The assistant in the web wallet with a transfer draft ready for review. Illustrative mockup with mock data.*
+
 ---
 
 ## RFP Alignment
@@ -71,6 +75,10 @@ The assistant supports three flows:
 - **Prepare an action.** The agent can prepare any supported action on its approved list (the allowlist). It asks for missing details, checks them, and prepares a draft showing the expected outcome. In Portfolio, for example, a transfer draft shows recipient, asset, amount, account and any fees; accepting an offer or enabling a preapproval shows its own details. After the user explicitly approves, the existing signing route processes the request and the UI reports its status.
 - **dApp journey.** A supported dApp sends an interaction through the existing dApp SDK and [CIP-0103](https://github.com/canton-foundation/cips/blob/main/cip-0103/cip-0103.md) dApp API, including transaction requests the baseline wallet already supports. The agent explains it in user terms and may prepare a response for review.
 
+![A woman asks a question, reviews a draft and approves it herself](../../proposals/assets/img/rfp-14-illustrations/02-ask-review-approve.png)
+
+*Figure 2. The user asks, reviews the draft, then decides whether to approve. Illustrative scene.*
+
 #### How it works
 
 Five components take a request from question to reviewable draft:
@@ -80,6 +88,10 @@ Five components take a request from question to reviewable draft:
 - **Draft builder.** Turns a request into a non-binding, reviewable draft of a supported action, preserving wallet-supplied values such as parties, assets and amounts.
 - **Intent validation.** The AI model describes proposed actions in a fixed format, such as a transfer with an amount and a recipient. The wallet checks every proposed action against the allowlist and rejects unknown, malformed or ambiguous proposals.
 - **Handoff.** Passes the draft to the existing review, approval and signing route.
+
+![Flow from request through five components to the existing wallet](../../proposals/assets/img/rfp-14-illustrations/07-request-to-draft.svg)
+
+*Figure 3. From request to reviewable draft. Proposals that fail validation go no further.*
 
 #### How it runs
 
@@ -91,6 +103,10 @@ Five components take a request from question to reviewable draft:
 
 Each step has a clear owner: the agent explains and prepares, the user explicitly approves every binding action, and the Wallet Gateway or the browser extension authorizes and signs through the existing route. Keys, signing and custody stay with the wallet, outside the package.
 
+![Draft on the left, user approving in the centre, wallet vault with key on the right](../../proposals/assets/img/rfp-14-illustrations/03-authority-boundary.png)
+
+*Figure 4. The assistant prepares (left), the user approves (centre), and the wallet signs and keeps the keys (right). Illustrative scene.*
+
 ### 3. Architectural Alignment
 
 The package adds an assistant to the Open Source Reference Wallet and shows users what they're approving. It builds on the wallet's existing transaction tools and keeps approval and signing in the Wallet Gateway and the browser extension.
@@ -100,6 +116,10 @@ It works at the application layer, on top of the existing dApp SDK, Wallet Gatew
 - **Preparing an action.** The assistant explains dApp requests made through [CIP-0103](https://github.com/canton-foundation/cips/blob/main/cip-0103/cip-0103.md) and helps users prepare token actions that follow [CIP-0056](https://github.com/canton-foundation/cips/blob/main/cip-0056/cip-0056.md).
 - **Reading the transaction.** Transactions reach the wallet in an encoded form that people cannot read. The wallet's existing [transaction visualizer](https://github.com/canton-network/wallet/tree/main/core/tx-visualizer) decodes them, so the review screen can show what will happen.
 - **Describing it clearly.** [Clear Signing](https://github.com/canton-foundation/cips/pull/299) adds descriptions written for users. Unlockit adds support for showing them in the user's language. This standard is still a draft, so Unlockit demonstrates it on a defined set of transactions and records the revision used. During the grant, Unlockit tracks revisions to the Clear Signing draft, contributes feedback and proposed changes, and updates the integration to reflect changes relevant to supported transactions.
+
+![A man puzzled by an encoded transaction, then at ease reading a clear one](../../proposals/assets/img/rfp-14-illustrations/04-clear-signing.png)
+
+*Figure 5. The same transaction in encoded form and as a readable description. Illustrative scene.*
 
 This proposal builds on the [Open Source Reference Wallet (#90)](../../proposals/2026-03-DA-proposal-open-source-reference-wallet.md), the [Wallet Gateway Reference Implementation (#109)](https://github.com/canton-foundation/canton-dev-fund/pull/109/changes) and [Splice](https://github.com/canton-network/splice). This proposal does not change their scope, funding or ownership. Other dApps can be used to test the wallet flows delivered by this grant through the [CIP-0103 dApp API](https://github.com/canton-foundation/cips/blob/main/cip-0103/cip-0103.md).
 
@@ -142,6 +162,10 @@ Milestones 1–3 cover delivery and testing in Unlockit’s fork (approximately 
 | M4: upstream contribution | Assistant and internationalization PRs forecast for weeks 21-22, then maintainer review |
 | M5: adoption | 12 months from Milestone 3 delivery |
 
+![Timeline of Milestones 1 to 5](../../proposals/assets/img/rfp-14-illustrations/05-milestone-timeline.svg)
+
+*Figure 6. Milestone timeline if delivery is on schedule.*
+
 Weeks count from the date the grant is approved. Milestones 1-3 run in sequence: Milestone 1 starts on that date, and Milestones 2 and 3 each start when the previous milestone is delivered, without waiting for Committee acceptance. Milestones 4 and 5 both start when Milestones 1-3 have been delivered.
 
 The deadlines for Milestones 2 and 3 stay at the end of weeks 16 and 20, counted from grant approval, even if an earlier milestone is delivered late. Duration and the agreed funding amounts stay the same. Incomplete upstream features do not change the Milestone 1 or 2 deadlines. Unlockit builds on what is available and documents any resulting limitations. The browser extension delay exception in Milestone 2 still applies.
@@ -173,6 +197,10 @@ If Unlockit delivers Milestone 1 or 2 late, payment is paused until delivery and
   - **Extension languages:** Extension UI with English kept as the default and the same additional languages added
   - **Authority boundary tests:** Tests showing the model cannot reach keys or raw storage, or approve, sign, submit or execute
   - **Documentation:** Setup, configuration and supported-browser documentation
+
+![Extension mockup with the assistant draft beside the approval screen](../../proposals/assets/img/rfp-14-illustrations/10-extension-approval.png)
+
+*Figure 7. The assistant draft (left) and the separate approval screen (right) in the extension. Illustrative mockup with mock data.*
 
 ### Milestone 3: Security hardening, documentation and release
 
@@ -207,6 +235,10 @@ If Unlockit delivers Milestone 1 or 2 late, payment is paused until delivery and
     - includes tests showing that the assistant cannot approve, sign, submit or execute
     - follows the repository's published contribution guidelines
   - **Public package:** The Apache-2.0 package stays public whatever the maintainers decide
+
+![Decision flow for an upstream pull request](../../proposals/assets/img/rfp-14-illustrations/08-pr-decision.svg)
+
+*Figure 8. Review path for each upstream PR. The terms below prevail.*
 
 **How each PR is decided.** Each PR has its own review, decision and payment under the rules below, and the merge order above applies.
 - **Review:** Before submitting the PRs, Unlockit agrees the review process with the maintainers. Maintainers respond within two months of the review-ready submission and one month of each resubmission. They either merge the PR or explain in writing what needs to change or why it will not be merged, identifying the unmet checklist item or other specific concern.
@@ -272,6 +304,10 @@ Unlockit requests 2,900,000 CC, subject to Tech & Ops Committee review before ap
 | Milestone 5: adoption | Adoption | Up to 1,250,000 CC: 250,000 CC per verified independent adopter, up to five adopters. |
 | **Total** | | **2,900,000 CC** |
 
+![Funding split: delivery 40%, upstream 17%, adoption 43%](../../proposals/assets/img/rfp-14-illustrations/09-funding-split.svg)
+
+*Figure 9. Funding by tranche.*
+
 Milestones 1-3 together total 1,150,000 CC, approximately 40% of the request. Each milestone has a fixed agreed amount, paid only once it is delivered and accepted. Work starts from the Reference Wallet as it stands when the grant begins. Milestones 1 and 2 do not depend on every upstream feature being finished. Where one is incomplete, Unlockit builds on what is available and documents any resulting limitation. A limitation caused by the incomplete upstream feature does not by itself block acceptance; all other milestone deliverables still apply. Milestone 4 is up to 500,000 CC, approximately 17%, paid only for PRs merged under the Milestone 4 terms. Milestone 5 is up to 1,250,000 CC, approximately 43%, contingent on adoption evidence. If neither materializes, that 1,750,000 CC is not paid at all. Adoption payments are capped at the Milestone 5 share.
 
 ### Funding Locking
@@ -293,6 +329,10 @@ Subject to Foundation agreement, Unlockit will support: a coordinated announceme
 ## Motivation
 
 Using a wallet should be as simple as asking a question or choosing what to do next. A user can ask how to send a payment, get an explanation in plain language and review a draft before deciding whether to approve it. The wallet can also suggest a next step based on what’s happening at the time, such as “Explain this pending request.” Tapping it asks the assistant for help without typing a prompt or approving a transaction.
+
+![An older woman at a kitchen table about to tap a suggestion on her laptop](../../proposals/assets/img/rfp-14-illustrations/06-motivation.png)
+
+*Figure 10. Tapping a suggestion asks for an explanation. It does not approve anything. Illustrative scene.*
 
 Showing what matters for the task at hand helps people get to the next step without sorting through unfamiliar menus or technical details. For someone new to digital wallets, it also makes it easier to understand what they’re approving.
 
