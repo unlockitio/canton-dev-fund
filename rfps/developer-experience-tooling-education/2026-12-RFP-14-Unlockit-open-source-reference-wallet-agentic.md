@@ -20,7 +20,7 @@
 
 This proposal responds to [RFP #14, Wallet and dApp Integration tooling](../../2026-2028-strategic-roadmap.md). It adds an optional Apache-2.0 assistant to the Open Source Reference Wallet’s web app and browser extension. The assistant explains what users can do and prepares drafts for review. Signing or execution still requires explicit user approval.
 
-Unlockit delivers the package in [`unlockitio/wallet`](https://github.com/unlockitio/wallet), its fork of upstream [`canton-network/wallet`](https://github.com/canton-network/wallet). The standard wallet still works with the assistant off.
+Unlockit delivers the package in [`unlockitio/wallet`](https://github.com/unlockitio/wallet), its fork of upstream [`canton-network/wallet`](https://github.com/canton-network/wallet). The starting point for this proposal is the upstream repository. The standard wallet still works with the assistant off.
 
 The web wallet, Wallet Gateway and browser extension keep English as the default and add at least one language. For supported transactions, all three show readable descriptions based on the [draft Clear Signing specification (PR #299)](https://github.com/canton-foundation/cips/pull/299), with or without the assistant.
 
@@ -154,10 +154,10 @@ If Unlockit delivers Milestone 1 or 2 late, payment is paused until delivery and
 - **Focus:** the opt-in assistant, the separate AI service and multi-language support in the reference wallet UI and the full Wallet Gateway UI.
 - **Deliverables / Value Metrics:**
   - **Upstream design discussion:** Design discussion opened with the `canton-network/wallet` maintainers before implementation
-  - **Wallet assistant:** Explains assets and actions, prepares drafts for supported actions, and hands them off to the existing transaction review flow.
+  - **Wallet assistant:** Explains assets and actions, prepares drafts for supported actions, and hands them off to the existing transaction review flow. Demonstrated with at least one supported dApp request made through CIP-0103.
   - **AI service:** Separate hostable, reusable open-source AI service, with public source and hosting and client setup instructions. Demonstrate the wallet assistant as its first client, working end to end through the service with at least one AI provider. Expose an OpenAI-compatible chat API, support OpenAI-compatible and Anthropic-compatible providers, and include a default configuration for a free model, for test networks only, with setup instructions and a notice when it is in use. Demonstrate the free model on a test network with test data. Tests show it is used only when no provider is configured and only on test networks. Provider credentials are configured in the AI service, not in the wallet.
   - **Gateway approval page and translation:** Existing Wallet Gateway approval page improved, reusing the visualization components available when the work starts, to show a plain-language description and the key details first for supported transactions, with technical details, such as the transaction data and hash, presented clearly, and the full Gateway UI available in the same languages as the Wallet UI
-  - **Clear Signing:** Draft [Clear Signing (CIP-TBD, PR #299)](https://github.com/canton-foundation/cips/pull/299) demonstrated on applicable transactions, with labels in the user's language where available and publication of the revision used and the cases covered and not covered
+  - **Clear Signing:** Draft [Clear Signing (CIP-TBD, PR #299)](https://github.com/canton-foundation/cips/pull/299) demonstrated in English and at least one additional language on token transfers, preapprovals and allocations in the Wallet UI and on the Gateway approval page, and on two general dApp transactions on the Gateway approval page, with publication of the revision used and the cases covered and not covered
   - **Wallet and assistant languages:** Wallet UI with English kept as the default and at least one additional language added, the new assistant available in the same languages, and a guide for adding more
   - **Tests and documentation:** Tests and public documentation
 
@@ -168,7 +168,7 @@ If Unlockit delivers Milestone 1 or 2 late, payment is paused until delivery and
 - **Deliverables / Value Metrics:**
   - **Extension assistant:** Assistant running in the extension, with the AI service and provider-operated model running outside it
   - **Draft handoff:** Drafts handed to the extension's existing review, approval and signing flows
-  - **Clear Signing:** Demonstrate Clear Signing on applicable transactions supported by the browser extension and list the transaction types covered.
+  - **Clear Signing:** Demonstrate Clear Signing on the Milestone 1 transactions supported by the browser extension, in the same languages, and list the transaction types covered.
   - **Extension approval screen:** Transaction details, including the data and hash, presented clearly
   - **Extension languages:** Extension UI with English kept as the default and the same additional languages added
   - **Authority boundary tests:** Tests showing the model cannot reach keys or raw storage, or approve, sign, submit or execute
@@ -241,7 +241,7 @@ Milestone-specific criteria are listed above. Across milestones, the Tech & Ops 
 
 - **Data minimization.** Requests leaving the wallet contain no secrets or raw browser-storage contents. Each request sends only the wallet information it needs, and that information can be inspected. Follow the wallet’s existing visibility and consent rules, and document what information is sent to the external AI provider and why.
 - **Intent allowlist.** The wallet rejects unknown or malformed proposals and checks each proposed action in the model's fixed format against the list of actions the assistant may prepare before it reaches wallet review.
-- **No autonomous signing.** Tests show agent output alone cannot approve, sign, submit or execute, and that every binding operation goes through the existing review, approval, Wallet Gateway and signing route. The wallet clearly labels proposed transactions as drafts before the user approves them.
+- **No autonomous signing.** Tests show agent output alone cannot approve, sign, submit or execute, and that every binding operation prepared by the assistant goes through the existing review, approval and signing route of the interface in use. The wallet clearly labels proposed transactions as drafts before the user approves them.
 - **Fallback.** The standard wallet UX stays functional when the package is disabled or the AI model is unavailable, hits a usage limit, takes too long to respond or returns an invalid response.
 - **Supported journeys only.** Flows are demonstrated only for action types present in the documented baseline or explicitly identified as package-specific.
 - **M1 AI service.** Another team can host the open-source service using the public instructions. Demonstrate a wallet assistant request and response end to end through the service with at least one provider, without asking the wallet user for provider credentials or bypassing the existing approval and signing route.
@@ -308,7 +308,7 @@ Putting these capabilities in the Reference Wallet gives wallet providers a work
 
 **Why build this into the Reference Wallet?** Wallet teams adding an assistant face the same decisions: what information it can use, what it can prepare, and where the user takes over. The Reference Wallet gives those teams a working example they can adapt. The assistant prepares a draft; the user reviews and approves it through the existing wallet flow. That improves the experience without changing who holds the keys or how transactions are signed.
 
-**Why share Clear Signing across interfaces?** The web wallet, the Gateway approval page and the extension can use the same transaction descriptions instead of each defining its own. Wallet providers can adapt the interface to their users, and dApp teams get a common way to describe supported transactions for review. The descriptions work even when the assistant is off, so clearer approval does not depend on adopting the assistant.
+**Why share Clear Signing across interfaces?** The web wallet, the Gateway approval page and the extension can use the same transaction descriptions instead of each defining its own. Wallet providers can adapt the interface to their users, and dApp teams get a common way to describe supported transactions for review. The descriptions work even when the assistant is off, so clearer approval does not depend on adopting the assistant. The general dApp transactions may come from [Concordia (#184)](https://github.com/canton-foundation/canton-dev-fund/pull/184), Unlockit's approved grant, which benefits from wallets being able to describe its transactions. This proposal funds only their descriptions and demonstration, not Concordia itself.
 
 **How this fits with adjacent work.**
 
